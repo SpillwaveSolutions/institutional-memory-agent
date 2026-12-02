@@ -3,7 +3,7 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, isTextUIPart } from "ai";
 import { ColumnsIcon, MessageSquareIcon } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Conversation, ConversationContent, ConversationEmptyState, ConversationScrollButton } from "@/components/ai-elements/conversation";
 import { PromptInput, PromptInputBody, PromptInputFooter, PromptInputSubmit, PromptInputTextarea, PromptInputTools } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
@@ -46,6 +46,8 @@ export function RecallApp() {
   const [view, setView] = useState<"chat" | "compare">("chat");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [memoryFiles, setMemoryFiles] = useState<number | null>(null);
+  // Only the latest transcript load may apply its result.
+  const loadToken = useRef(0);
 
   const refreshSessions = useCallback(async () => {
     try {
@@ -110,6 +112,7 @@ export function RecallApp() {
   }, [messages, running]);
 
   const newSession = () => {
+    loadToken.current++;
     if (running) stop();
     setMessages([]);
     setSessionId(null);
@@ -120,20 +123,22 @@ export function RecallApp() {
 
   const openSession = async (id: string) => {
     if (running) return;
+    const token = ++loadToken.current;
     setView("chat");
     setSessionId(id);
     setStatusLabel("Loading transcript");
     try {
       const res = await fetch(`/api/sessions/${id}`);
       const json = await res.json();
+      if (token !== loadToken.current) return;
       if (!res.ok) throw new Error(json.error ?? "Could not load session");
       setMessages(json.messages);
       setUsage(json.session.usage);
       setRound(json.session.round && json.session.round !== "none" ? json.session.round : null);
     } catch (e) {
-      setLoadError(e instanceof Error ? e.message : String(e));
+      if (token === loadToken.current) setLoadError(e instanceof Error ? e.message : String(e));
     } finally {
-      setStatusLabel(null);
+      if (token === loadToken.current) setStatusLabel(null);
     }
   };
 

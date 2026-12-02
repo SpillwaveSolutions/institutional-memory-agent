@@ -33,12 +33,12 @@ function memoryKind(tool: string, input: Record<string, unknown>): MemoryOp["kin
   return "write";
 }
 
-function blocksToText(content: unknown): string {
+function blocksToText(content: unknown, max = Infinity): string {
   if (!Array.isArray(content)) return "";
   return content
     .map((b) => (b && typeof b === "object" && "text" in b ? String((b as { text: unknown }).text) : ""))
     .join("")
-    .slice(0, MAX_OUTPUT);
+    .slice(0, max);
 }
 
 /**
@@ -128,7 +128,7 @@ export class EventMapper {
       }
       case "agent.tool_result":
       case "agent.mcp_tool_result": {
-        const output = blocksToText(event.content);
+        const output = blocksToText(event.content, MAX_OUTPUT);
         const toolCallId = event.type === "agent.tool_result" ? event.tool_use_id : event.mcp_tool_use_id;
         if (event.is_error) {
           w.write({ type: "tool-output-error", toolCallId, errorText: output || "Tool error", dynamic: true, providerExecuted: true });
