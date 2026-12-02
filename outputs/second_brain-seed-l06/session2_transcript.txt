@@ -1,0 +1,39 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**What changed since last time:** The process is different now. Last time I told you to open a ticket in #sre-access-requests, tag your manager and the on-call SRE, and do a 30-minute SRE pairing session. A newer policy replaces that. It's effective 2026-05-15, owned by Maya Singh (Head of Security) and Carlos Mendes (Head of SRE). It's dated, owned and explained, so I've adopted it and marked the January 2026 policy as superseded. The reasons given were the April incident review, a pairing backlog that reached 3 weeks, and SOC2 auditability.
+
+**What to do now for read-only prod access:**
+1. **Check your tenure.** You need 3 working days, down from 2 weeks. You can request from day 4. Staging read-only should already work from day 1.
+2. **Take the "Prod Access Foundations" course** in the BTS Learning portal. It's 90 minutes, self-paced, and you have to pass the assessment.
+3. **Request access in the IAM platform.** The link is in the course-completion email. Access is just-in-time, in 4-hour windows, and you re-request when a window ends.
+4. **Your manager is notified** of each request. They only sign off on your initial certification, not on each request.
+
+You don't need an SRE pairing session or a Slack ticket anymore.
+
+**For tomorrow:**
+- **If you're past day 3,** do the course and request through IAM today. That should be enough.
+- **If you're before day 4,** the new policy gives no route to prod. The old policy let the on-call SRE grant 24 hours of read-only access without pairing, for P1 debugging. The new document doesn't mention that exception, so I can't confirm it still exists. I've flagged it as an open question. Ask the SRE on rota this week (check PagerDuty) or Carlos Mendes (@carlosm), and expect that a routine bug may not qualify.
+- **Policy questions** go to Maya Singh (@maya-s).
+- **Your manager** is the one notified, and they sign off on your certification. Ask your onboarding buddy who they are if you're unsure.
+
+**People who changed in the May 2026 re-org** (older notes are out of date):
+- Yuki Tanaka is now Head of Engineering. Anika Reddy is now Chief AI Officer.
+- Tom Bryce is Head of Platform. Priya Shah is Engineering Ops Lead.
+- Carlos Mendes (Head of SRE) and Maya Singh (Head of Security) are unchanged.
+- The SRE team now includes Anil Krishnan, and Diego Sanchez is back from leave.
+
+Unrelated to access, if your bug touches payment-service, its owner is now Maya Patel, not Tom Bryce. Frontend is now Daniel Okonkwo.
+
+I've updated the access policy, the FAQ, the people directory and the handbook note in memory, and logged the open question about the urgent exception.

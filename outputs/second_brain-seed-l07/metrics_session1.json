@@ -1,0 +1,38 @@
+{
+  "label": "session1",
+  "backend": "second_brain_pkc",
+  "tenant": "seed-l07",
+  "session_id": "sesn_01NVwCZd86ZCF6r7KnCFqvJR",
+  "wall_seconds": 84.1,
+  "seconds_to_first_text": 84.0,
+  "host_tool_seconds": 0.02,
+  "input_tokens": 12,
+  "output_tokens": 4011,
+  "cache_read_input_tokens": 51692,
+  "active_seconds": 82.356,
+  "list_cost": {
+    "amount_minor_units": "7",
+    "currency": "USD"
+  },
+  "stop_reason": "end_turn",
+  "errors": [],
+  "brain_tool_calls": 6,
+  "memory_ops": [
+    "brain_overview",
+    "brain_write created /decisions/prod-access-policy.md",
+    "brain_write created /decisions/onboarding-handbook-v4-2.md",
+    "brain_write created /references/people-directory.md",
+    "brain_write created /playbooks/faq-new-joiner-read-only-prod-access.md",
+    "brain_overview"
+  ],
+  "memory_files": [
+    "/decisions/onboarding-handbook-v4-2.md",
+    "/decisions/prod-access-policy.md",
+    "/playbooks/faq-new-joiner-read-only-prod-access.md",
+    "/references/people-directory.md"
+  ],
+  "brain_commit": "7ac4cc8",
+  "validate_ok": true,
+  "validate_errors": [],
+  "doctor_issues": []
+}

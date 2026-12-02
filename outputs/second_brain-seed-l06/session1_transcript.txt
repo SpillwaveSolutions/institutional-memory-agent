@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+
+My second brain was empty, so this answer comes only from the three documents in `/workspace/docs/round1/`: the Production Access Policy (Jan 2026, owned by Maya Singh), Onboarding Handbook v4.2 and the Team Directory.
+
+**You probably can't get standard read-only prod access by tomorrow.** The standard path requires 2 weeks of tenure plus a completed 30-minute pairing session with an SRE. You also don't get prod access on day 1. There is an urgent route, but it depends on the on-call SRE agreeing.
+
+**Steps for tomorrow**
+1. **Open a ticket in `#sre-access-requests` today.** Tag your direct manager and the SRE on rota this week. Find that SRE in PagerDuty, because the rota changes weekly. Say you need read-only prod access to debug a specific issue, and give the issue and its severity.
+2. **Ask the on-call SRE for the urgent exception.** The policy lets them grant temporary 24-hour read-only access without a pairing session, and the policy's example is debugging a P1 incident. Whether a routine debug qualifies is the on-call SRE's call.
+   - You must complete the pairing session within 5 working days of the grant, or the access is revoked automatically.
+   - The SRE files the access in Okta. Provisioning typically takes about 4 hours (the handbook says "4 working hours"), so ask today.
+3. **If no SRE responds, escalate to Carlos Mendes (Head of SRE, @carlosm).** He owns the on-call rotation. Diego Sanchez is on parental leave through July 2026, so he isn't an option.
+4. **If the exception is refused, use staging.** You already have read-only staging access from day 1. You can also ask your buddy or manager to debug in prod alongside you, or to run the queries for you.
+
+**Standard path if you don't need it urgently**
+- Open the ticket and tag your manager and the SRE on rota.
+- The SRE schedules the 30-minute pairing within 2 working days.
+- The SRE then files your access in Okta, which typically takes about 4 hours.
+
+**People**
+- **On-call SRE this week:** your first contact and the one who decides. Check PagerDuty.
+- **Your manager:** tag them on the ticket.
+- **Carlos Mendes (@carlosm):** escalation for the SRE rota.
+- **Maya Singh (@maya-s), Head of Security:** owns the policy, so ask her about policy questions or exceptions.
+
+**Discrepancies between the documents:** The handbook says "4 working hours" where the policy says "4 hours". The handbook also omits the tech-lead sign-off that the policy requires for read-write access. I treated the policy as authoritative. Neither difference affects read-only access.
+
+**Saved to memory:** the access policy, the people and roles directory, a handbook summary and an FAQ playbook for this question.

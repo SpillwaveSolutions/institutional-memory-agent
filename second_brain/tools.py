@@ -185,7 +185,8 @@ def run_tool(brain: SecondBrain, name: str, args: dict[str, Any]) -> tuple[str, 
             parts = []
             for path in args["paths"]:
                 try:
-                    parts.append(f"===== {path} =====\n{brain.read(path)}")
+                    text = brain.read_clean(path) if getattr(brain, "clean_reads", False) else brain.read(path)
+                    parts.append(f"===== {path} =====\n{text}")
                 except BrainError as e:
                     parts.append(f"===== {path} =====\nRefused: {e}")
             return "\n\n".join(parts), False

@@ -12,3 +12,5 @@ brains/
 .vendor/
 .environment_id_retrieval_brain
 eval/retrieval/brain_seed/.pkc/
+eval/retrieval/brain_seed_l06/.pkc/
+eval/retrieval/brain_seed_l07/.pkc/

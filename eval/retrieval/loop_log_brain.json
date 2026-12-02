@@ -22,5 +22,29 @@
   "change": "Tools: brain_read_many (batched reads)",
   "why": "Keep loop 2's fewer round trips but let the agent choose what to read",
   "kept": "yes"
+ },
+ {
+  "name": "loop04_preload_overview",
+  "change": "Preload overview into first turn",
+  "why": "Save the overview round trip",
+  "kept": "no"
+ },
+ {
+  "name": "loop05_clean_reads",
+  "change": "Strip bookkeeping frontmatter from reads",
+  "why": "Remove metadata the agent quoted as facts",
+  "kept": "no (tie)"
+ },
+ {
+  "name": "loop06_ingest_complete",
+  "change": "Noise check: re-ingest sessions 1+2 with the UNCHANGED prompt (the intended write rule failed to load), then loop 3 config",
+  "why": "Measures how much a fresh ingestion alone moves the score",
+  "kept": "no (noise check, not counted)"
+ },
+ {
+  "name": "loop07_write_coverage",
+  "change": "Write rule: record every policy, norm, roster, ownership table in full; re-ingest",
+  "why": "Remaining misses are write-time gaps",
+  "kept": "no"
  }
 ]

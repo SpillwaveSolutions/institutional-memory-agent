@@ -1,0 +1,45 @@
+{
+  "label": "session2",
+  "backend": "second_brain_pkc",
+  "tenant": "seed-l06",
+  "session_id": "sesn_01HvwMtHufRkZCYYhj2ZHyhh",
+  "wall_seconds": 39.2,
+  "seconds_to_first_text": 39.1,
+  "host_tool_seconds": 0.03,
+  "input_tokens": 12,
+  "output_tokens": 4180,
+  "cache_read_input_tokens": 57106,
+  "active_seconds": 37.032,
+  "list_cost": {
+    "amount_minor_units": "7",
+    "currency": "USD"
+  },
+  "stop_reason": "end_turn",
+  "errors": [],
+  "brain_tool_calls": 11,
+  "memory_ops": [
+    "brain_overview",
+    "brain_read /decisions/prod-access-policy-2026-01.md",
+    "brain_read /discoveries/onboarding-handbook-v4-2.md",
+    "brain_read /playbooks/faq-get-read-only-prod-access.md",
+    "brain_read /references/engineering-people-directory.md",
+    "brain_write created /decisions/prod-access-policy-2026-05.md",
+    "brain_supersede /decisions/prod-access-policy-2026-01.md -> /decisions/prod-access-policy-2026-05.md",
+    "brain_write updated /references/engineering-people-directory.md",
+    "brain_write updated /playbooks/faq-get-read-only-prod-access.md",
+    "brain_write created /questions/urgent-24h-exception-status.md",
+    "brain_write updated /discoveries/onboarding-handbook-v4-2.md"
+  ],
+  "memory_files": [
+    "/decisions/prod-access-policy-2026-01.md",
+    "/decisions/prod-access-policy-2026-05.md",
+    "/discoveries/onboarding-handbook-v4-2.md",
+    "/playbooks/faq-get-read-only-prod-access.md",
+    "/questions/urgent-24h-exception-status.md",
+    "/references/engineering-people-directory.md"
+  ],
+  "brain_commit": "dd942bf",
+  "validate_ok": true,
+  "validate_errors": [],
+  "doctor_issues": []
+}

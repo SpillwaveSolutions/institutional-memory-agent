@@ -1,0 +1,52 @@
+{
+  "validate": {
+    "bundle": "/tmp/ima/brains/seed-l07",
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "write-events/1796255570-b66e94.md: recommended field missing `description`",
+      "write-events/1796255571-9a0066.md: recommended field missing `description`",
+      "write-events/1796255571-f8ce61.md: recommended field missing `description`",
+      "write-events/1796255572-39070c.md: recommended field missing `description`",
+      "write-events/1796255658-7ec5a9.md: recommended field missing `description`",
+      "write-events/1796255672-d5f834.md: recommended field missing `description`",
+      "write-events/1796255673-0b3393.md: recommended field missing `description`",
+      "write-events/1796255673-ed713c.md: recommended field missing `description`"
+    ]
+  },
+  "doctor": {
+    "bundle": "/tmp/ima/brains/seed-l07",
+    "node_count": 13,
+    "edge_count": 14,
+    "issues": [],
+    "by_kind": {},
+    "by_severity": {},
+    "ok": true,
+    "toolchain": {
+      "python": "3.13.18",
+      "rg": {
+        "found": true,
+        "path": "/usr/bin/rg",
+        "hints": [
+          "sudo apt-get install -y ripgrep",
+          "sudo dnf install -y ripgrep",
+          "cargo install ripgrep"
+        ]
+      },
+      "sqlite": {
+        "version": "3.53.1",
+        "fts5": true
+      }
+    },
+    "index": {
+      "path": "/tmp/ima/brains/seed-l07/.pkc/index.sqlite",
+      "present": true,
+      "fts5": true,
+      "enabled": true,
+      "schema_version": 2,
+      "nodes": 13,
+      "edges": 14,
+      "on_disk_schema": 2
+    }
+  }
+}

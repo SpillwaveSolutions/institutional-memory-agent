@@ -1,0 +1,14 @@
+{
+  "name": "loop07_write_coverage",
+  "change": "Memory write rule (same idea as main loop 2): record every policy, norm, roster and ownership table in full, every stated reason, no inferences; re-ingested",
+  "why": "Remaining misses are write-time content gaps (auth-service team and tech lead, a dropped reason); main gained +0.2 from this rule",
+  "system_prompt": "eval/retrieval/prompts/loop01_precision_rules.txt",
+  "tools": [
+    "brain_overview",
+    "brain_search",
+    "brain_read_many"
+  ],
+  "preload": "none",
+  "user_template": "No documents are mounted this session. Answer from your memory.\n1. Check your second brain first.\n2. Answer the question.\n\nQUESTION: {q}",
+  "seed": "eval/retrieval/brain_seed_l07"
+}

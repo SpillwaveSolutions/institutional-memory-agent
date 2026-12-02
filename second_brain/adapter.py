@@ -137,6 +137,16 @@ class SecondBrain:
             raise BrainError(f"No concept at {path}. Call brain_overview to see what exists.")
         return p.read_text(encoding="utf-8")
 
+    BOOKKEEPING = ("last_verified", "timestamp", "author", "tags", "verified", "status")
+
+    def read_clean(self, path: str) -> str:
+        """Concept with bookkeeping frontmatter stripped, so the agent can't quote it as a fact."""
+        fm, body = pkc.parse_frontmatter(self.read(path))
+        keep = {k: v for k, v in fm.items() if k not in self.BOOKKEEPING}
+        if keep.get("owner"):
+            keep["policy_owner_field"] = keep.pop("owner")
+        return pkc.dump_frontmatter(keep) + "\n" + body
+
     def context_pack(self) -> str:
         """Every current concept in full plus a one-line list of superseded ones (one round trip)."""
         current, history = [], []

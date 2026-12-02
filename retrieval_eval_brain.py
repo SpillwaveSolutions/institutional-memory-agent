@@ -101,6 +101,7 @@ def make_brain(cfg: dict, label: str) -> SecondBrain:
         shutil.rmtree(dest)
     shutil.copytree(ROOT / cfg["seed"], dest)
     brain = SecondBrain(tenant, author=f"retrieval-eval/{label}")
+    brain.clean_reads = bool(cfg.get("clean_reads"))
     brain.search("prod access")  # warm PKC's search index once, before parallel sessions
     return brain
 

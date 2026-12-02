@@ -1,0 +1,37 @@
+{
+  "label": "session1",
+  "backend": "second_brain_pkc",
+  "tenant": "seed-l06",
+  "session_id": "sesn_017oeUSGzUf7ebNco3BEuVF7",
+  "wall_seconds": 30.3,
+  "seconds_to_first_text": 30.2,
+  "host_tool_seconds": 0.01,
+  "input_tokens": 12,
+  "output_tokens": 3404,
+  "cache_read_input_tokens": 43691,
+  "active_seconds": 28.666,
+  "list_cost": {
+    "amount_minor_units": "8",
+    "currency": "USD"
+  },
+  "stop_reason": "end_turn",
+  "errors": [],
+  "brain_tool_calls": 5,
+  "memory_ops": [
+    "brain_overview",
+    "brain_write created /decisions/prod-access-policy-2026-01.md",
+    "brain_write created /references/engineering-people-directory.md",
+    "brain_write created /discoveries/onboarding-handbook-v4-2.md",
+    "brain_write created /playbooks/faq-get-read-only-prod-access.md"
+  ],
+  "memory_files": [
+    "/decisions/prod-access-policy-2026-01.md",
+    "/discoveries/onboarding-handbook-v4-2.md",
+    "/playbooks/faq-get-read-only-prod-access.md",
+    "/references/engineering-people-directory.md"
+  ],
+  "brain_commit": "37520b8",
+  "validate_ok": true,
+  "validate_errors": [],
+  "doctor_issues": []
+}

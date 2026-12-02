@@ -1,0 +1,31 @@
+=== SESSION 2 - AFTER MEMORY + NEW CONTEXT ===
+Question: I just joined the company and I need read-only prod access to debug an issue tomorrow. What do I do? Be specific about the steps and the people I need to talk to.
+
+--- ANSWER ---
+**What changed since last time:** the process is different, and it's faster. From my earlier session I had the January 2026 policy: a ticket in #sre-access-requests, an SRE pairing session, and 2 weeks of tenure. A policy update effective 2026-05-15 replaces that. It was issued by Maya Singh (Head of Security) and Carlos Mendes (Head of SRE). They gave these reasons:
+- The pairing backlog had grown to 3 weeks.
+- The old model was built for 40 engineers, and the company is now 280.
+- The new model is auditable and faster.
+- It fits the SOC2 controls.
+- It follows the April incident review (PROD-INC-04-2026).
+
+I've saved the new policy in memory and marked the old one as superseded.
+
+**What to do now:**
+1. **Check your start date.** You need 3 working days of tenure, so you can request access from day 4. On day 1 you only have read-only staging access. If tomorrow is before your day 4, you can't use the standard path (see the caveat below).
+2. **Take the "Prod Access Foundations" course** in the BTS Learning portal. It takes 90 minutes, is self-paced, and ends with an assessment. Complete it today if you can.
+3. **Request access in the IAM platform.** After you pass, the completion email has the link. Don't use Slack or #sre-access-requests, and you don't need an SRE pairing session.
+4. **Expect 4-hour access windows.** Access is just-in-time, so re-request when a window runs out. Your manager is notified of each request. They only sign off on your initial certification, not on each request.
+
+**People to talk to:**
+- **Your manager:** they handle the certification sign-off and are notified of requests. Your onboarding buddy can help day to day.
+- **Carlos Mendes (@carlosm), Head of SRE:** he owns the on-call rotation, so go to him if something blocks you. He co-owns the policy.
+- **Maya Singh (@maya-s), Head of Security:** she co-owns the policy.
+- **The on-call SRE:** check the PagerDuty schedule. They handle P0/P1 escalations.
+
+Also from the May 2026 directory update: Diego Sanchez is back from leave and Anil Krishnan joined as an SRE. I've updated the people directory with these and the other May changes, including the leadership changes and the new owners of payment-service and frontend.
+
+**Caveats (not covered by the documents):**
+- **Urgent exception:** the old policy let the on-call SRE grant 24-hour access without pairing for urgent cases like a P1. The update doesn't mention it, so I don't know if it still exists. If you're under day 4 and the issue is urgent, ask Carlos Mendes or the on-call SRE whether that exception still applies. I can't confirm it.
+- **Non-urgent debugging:** I couldn't find anything saying whether an ordinary debugging task counts as urgent.
+- **Sign-off detail:** the update doesn't say who gives the manager sign-off on your initial certification beyond "manager".

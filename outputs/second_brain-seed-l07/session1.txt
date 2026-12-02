@@ -1,0 +1,35 @@
+=== SESSION 1 - BASELINE ===
+Question: I just joined the company and I need read-only prod access to debug an issue tomorrow. What do I do? Be specific about the steps and the people I need to talk to.
+
+--- ANSWER ---
+My second brain was empty, so this answer comes only from the three documents in `/workspace/docs/round1/`. They are the Production Access Policy (Maya Singh, effective January 2026), Onboarding Handbook v4.2 and the Team Directory. I've saved the policy, the handbook, the people directory and this FAQ to memory.
+
+**You probably can't get standard read-only prod access by tomorrow.** Read-only prod access needs 2 weeks of tenure plus a completed 30-minute pairing session with an SRE. You get staging read-only on day 1, but no prod access.
+
+**Which route applies depends on whether this is a P1 incident.**
+
+**If it's a P1 incident (the urgent route):**
+1. Contact the on-call SRE directly. The policy lets them grant temporary 24-hour read-only access without a pairing session.
+2. Find who is on call this week in the PagerDuty on-call schedule. The SRE on rota changes weekly.
+3. Book the pairing session within 5 working days of the grant, or the access is revoked automatically.
+4. Still open a ticket in `#sre-access-requests` (steps below) so the standard request is in the queue.
+
+**If it's not a P1:** the documents don't say whether an ordinary debugging task counts as "urgent". Ask the on-call SRE, and use Carlos Mendes (@carlosm, Head of SRE, who owns the rotation) if you need to escalate. If the answer is no, use staging for tomorrow, or have a teammate who already has prod access do the debugging with you.
+
+**Standard path, to start now:**
+1. Open a ticket in the `#sre-access-requests` Slack channel.
+2. Tag your direct manager and the SRE on rota this week.
+3. The SRE schedules a 30-minute pairing session within 2 working days.
+4. After the pairing, the SRE files your access through Okta. Provisioning typically takes about 4 hours.
+5. Because of the 2-week tenure requirement, you can only complete this once you reach 2 weeks.
+
+**People to talk to:**
+- **Your manager:** tag them on the ticket.
+- **The on-call SRE this week:** they handle access requests and pairing.
+- **Carlos Mendes (@carlosm), Head of SRE:** he owns the on-call rotation, so he is the escalation point.
+- **Maya Singh (@maya-s), Head of Security:** she owns the policy, so ask her only about policy questions.
+- **Your buddy:** assigned by your manager for your first two weeks. They can help you reach the right people.
+
+Diego Sanchez (SRE) is on parental leave through July 2026, so he can't pair with you.
+
+**Discrepancies between the documents:** the handbook says access arrives within "4 working hours" and tags "an SRE". The policy says "4 hours" and tags the SRE on rota that week. I followed the policy because it calls itself the authoritative source. The handbook also leaves out the urgent exception.

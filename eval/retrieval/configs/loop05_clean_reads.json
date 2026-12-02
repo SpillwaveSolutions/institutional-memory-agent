@@ -1,0 +1,14 @@
+{
+  "name": "loop05_clean_reads",
+  "change": "Tool output: strip bookkeeping frontmatter (last_verified, timestamp, author, tags, status) from brain_read_many",
+  "why": "Remaining inventions still come from metadata (verification dates, owner fields); remove it at the source instead of relying on the prompt",
+  "system_prompt": "eval/retrieval/prompts/loop01_precision_rules.txt",
+  "tools": [
+    "brain_overview",
+    "brain_search",
+    "brain_read_many"
+  ],
+  "preload": "none",
+  "user_template": "No documents are mounted this session. Answer from your memory.\n1. Check your second brain first.\n2. Answer the question.\n\nQUESTION: {q}",
+  "clean_reads": true
+}
