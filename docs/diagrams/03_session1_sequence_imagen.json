@@ -1,0 +1,33 @@
+{
+  "source": "03_session1_sequence.mmd",
+  "theme": "claude-clay",
+  "density": "article",
+  "hash": "a51e689b25e083a77391d31e8dafcf24d98c7166041ced1a27036e6bb2b79d04",
+  "kind_of_diagram": "sequence",
+  "language": "mermaid",
+  "nodes": [
+    "memory read_write + file mounts",
+    "question",
+    "empty",
+    "end_turn",
+    "S",
+    "F",
+    "A",
+    "M"
+  ],
+  "edges": 7,
+  "png": "03_session1_sequence_imagen.png",
+  "prompt": "03_session1_sequence_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "4:3",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

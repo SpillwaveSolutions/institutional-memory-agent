@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "nodes": [
+    "New hire / operator",
+    "Hackathon team",
+    "Session scripts<br/>run_session_1..4.py",
+    "Claude Managed Agents<br/>agent loop + cloud sandbox",
+    "Files API<br/>round docs",
+    "Memory store<br/>institutional-memory",
+    "LLM judge<br/>Messages API, Opus 5.5"
+  ],
+  "edges": 8,
+  "misses": [],
+  "note": "Mechanical checks only. A vision pass must confirm every source label is readable text and that no source syntax is visible."
+}

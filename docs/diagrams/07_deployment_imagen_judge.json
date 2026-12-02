@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "nodes": [
+    "Developer laptop<br/>Python venv, .env key",
+    "Anthropic API",
+    "Anthropic hosted",
+    "Agent loop<br/>Sonnet 5.5",
+    "Cloud sandbox<br/>limited network, no hosts",
+    "Memory store",
+    "Files",
+    "GitHub repo<br/>outputs/ committed"
+  ],
+  "edges": 6,
+  "misses": [],
+  "note": "Mechanical checks only. A vision pass must confirm every source label is readable text and that no source syntax is visible."
+}

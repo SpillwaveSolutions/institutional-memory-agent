@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "nodes": [
+    "*",
+    "Learned",
+    "Current",
+    "Superseded",
+    "Unverified",
+    "Discarded",
+    "Pruned"
+  ],
+  "edges": 7,
+  "misses": [],
+  "note": "Mechanical checks only. A vision pass must confirm every source label is readable text and that no source syntax is visible."
+}

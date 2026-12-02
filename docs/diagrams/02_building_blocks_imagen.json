@@ -1,0 +1,36 @@
+{
+  "source": "02_building_blocks.mmd",
+  "theme": "claude-clay",
+  "density": "article",
+  "hash": "053719ae6a06914a2e9f196dcb81ff0797f96751aef6b6c80e5798e52f13c808",
+  "kind_of_diagram": "flowchart",
+  "language": "mermaid",
+  "nodes": [
+    "institutional-memory-agent repo",
+    "env_setup.py<br/>load .env",
+    "check_setup.py",
+    "create_agent.py<br/>agent, env, store",
+    "common.py<br/>upload, run_session, snapshot, metrics",
+    "run_session_1.py<br/>run_session_2.py",
+    "run_session_3_adversarial.py<br/>run_session_4_recall.py",
+    "stretch_memory_curator.py<br/>Haiku 5.5",
+    "inspect_memory.py<br/>memory_diff.py",
+    "judge.py + eval/rubric.json",
+    "outputs/"
+  ],
+  "edges": 9,
+  "png": "02_building_blocks_imagen.png",
+  "prompt": "02_building_blocks_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "4:3",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

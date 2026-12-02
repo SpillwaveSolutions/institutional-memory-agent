@@ -1,0 +1,34 @@
+FRAMING
+This is a article diagram for a technical presentation about Institutional Memory Agent: session1 sequence. Render an illustration of the concept below.
+
+STYLE
+Clean minimalist technical illustration on cream paper. Soft rounded boxes, ink arrows, no decoration. Boxes, arrows, and labels. Labels at least 24 pixels at article scale. Arrows 2 to 3 px. Horizontal text. Landscape layout unless the structure is a tall flowchart. Article density. Clear labels. Limited node count. Key path visually dominant. Still simplified for editorial layout. The image must look like a professionally designed technical illustration, not a diagramming-tool screenshot.
+
+PALETTE
+Background #F2EFE6. Surface #F7F4EA. Primary #C15F3C with text #FFFFFF. Accent #F0D584. Secondary accent #E2D8F0. Success #B6C9A8. Ink arrows #221E18. Muted #8A8376. Text contrast at least 4.5:1.
+
+NEGATIVE LIST
+mermaid or plantuml source syntax ASCII art tiny labels watermarks or logos node IDs as visible labels Preserve call order on lifelines. Do not invent actors. Keep request and response direction correct. No mermaid syntax such as graph LR, -->, subgraph. No plantuml syntax such as @startuml. No ASCII art. No watermarks or logos. No em dash characters in labels. Do not expose source notation.
+
+DIAGRAM TYPE
+sequence
+
+LAYOUT HINTS
+Use the following source only as guidance for structure. Convert the visual boxes, arrows, and labels.
+```
+sequenceDiagram
+  participant S as run_session_1.py
+  participant F as Files API
+  participant A as Managed Agent
+  participant M as Memory store
+  S->>F: upload round1 docs
+  S->>A: sessions.create (memory read_write + file mounts)
+  S->>A: user.message (question)
+  A->>M: ls /mnt/memory (empty)
+  A->>A: read /workspace/docs/round1
+  A->>M: write policies, people, faq, open-questions
+  A-->>S: answer + session.status_idle (end_turn)
+  S->>M: snapshot memory_after_session1.json
+```
+
+Convert the visual boxes, arrows, and labels. The image must show a finished diagram, not Mermaid or PlantUML code.

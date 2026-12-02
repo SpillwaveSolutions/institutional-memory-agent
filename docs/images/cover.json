@@ -1,0 +1,16 @@
+{
+  "png": "/Users/richardhightower/clients/spillwave/src/institutional-memory-doc/docs/images/cover.png",
+  "prompt": "/Users/richardhightower/clients/spillwave/src/institutional-memory-doc/docs/images/cover_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "16:9",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

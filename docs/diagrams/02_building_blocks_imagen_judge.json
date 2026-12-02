@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "nodes": [
+    "institutional-memory-agent repo",
+    "env_setup.py<br/>load .env",
+    "check_setup.py",
+    "create_agent.py<br/>agent, env, store",
+    "common.py<br/>upload, run_session, snapshot, metrics",
+    "run_session_1.py<br/>run_session_2.py",
+    "run_session_3_adversarial.py<br/>run_session_4_recall.py",
+    "stretch_memory_curator.py<br/>Haiku 5.5",
+    "inspect_memory.py<br/>memory_diff.py",
+    "judge.py + eval/rubric.json",
+    "outputs/"
+  ],
+  "edges": 9,
+  "misses": [],
+  "note": "Mechanical checks only. A vision pass must confirm every source label is readable text and that no source syntax is visible."
+}
