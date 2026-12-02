@@ -75,18 +75,32 @@ export async function POST(req: Request) {
       };
       req.signal.addEventListener("abort", onAbort, { once: true });
 
-      await anthropic.beta.sessions.events.send(sid, {
-        events: [
-          {
-            type: "user.message",
-            content: [{ type: "text", text: isNew ? framePrompt(round, text) : text }],
-          },
-        ],
-      });
+      const message = {
+        type: "user.message" as const,
+        content: [{ type: "text" as const, text: isNew ? framePrompt(round, text) : text }],
+      };
+      // A session left waiting on a tool confirmation rejects new messages. Interrupt it and retry.
+      for (let attempt = 0; ; attempt++) {
+        try {
+          await anthropic.beta.sessions.events.send(sid, { events: [message] });
+          break;
+        } catch (e) {
+          if (attempt >= 5 || !String(e instanceof Error ? e.message : e).includes("waiting on responses")) throw e;
+          await anthropic.beta.sessions.events.send(sid, { events: [{ type: "user.interrupt" }] }).catch(() => {});
+          await new Promise((r) => setTimeout(r, 800));
+        }
+      }
       writer.write({ type: "data-status", data: { label: "Checking memory", at: Date.now() }, transient: true });
 
       try {
         for await (const event of events) {
+          // Auto-approve tool confirmations so the agent never stalls waiting on the UI.
+          if (event.type === "session.status_idle" && event.stop_reason?.type === "requires_action") {
+            await anthropic.beta.sessions.events.send(sid, {
+              events: event.stop_reason.event_ids.map((id) => ({ type: "user.tool_confirmation" as const, result: "allow" as const, tool_use_id: id })),
+            });
+            continue;
+          }
           const result = mapper.handle(event);
           if (result) break;
         }
