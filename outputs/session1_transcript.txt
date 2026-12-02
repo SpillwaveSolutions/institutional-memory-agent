@@ -1,0 +1,34 @@
+
+Memory is empty. Docs path:
+
+
+
+
+
+
+Based on the docs only (memory was empty at the start of this session): you probably can't get standard read-only prod access by tomorrow. The only fast route is the urgent exception, and that's the on-call SRE's decision.
+
+**Why standard access won't land by tomorrow**
+The Production Access Policy (Maya Singh, Head of Security, effective January 2026) requires two things for read-only access:
+- 2 weeks of tenure.
+- A completed 30-minute pairing session with an SRE.
+
+The SRE has up to 2 working days to schedule that pairing. Okta provisioning then takes about 4 hours. New hires get staging read-only on day 1 and no prod access.
+
+**What to do today**
+1. Open a ticket in Slack `#sre-access-requests` now. State the issue, why you need prod, and the deadline.
+2. Tag your direct manager and the SRE on rota this week. Both tags are required. The handbook says to check PagerDuty for the current on-call SRE.
+3. Ask for the urgent exception explicitly. The on-call SRE may grant temporary 24-hour read-only access without a pairing session, for example to debug a P1.
+   - The pairing must then happen within 5 working days, or the access is revoked automatically.
+   - The policy doesn't say whether a hire under 2 weeks can use this exception, or whether a non-P1 issue qualifies.
+4. If the SRE says no, escalate to Carlos Mendes (@carlosm, Head of SRE), who owns the on-call rotation. Maya Singh (@maya-s) owns the policy.
+5. Whatever happens, ask the SRE to book the pairing session so the standard route is already moving.
+
+**Fallbacks for tomorrow**
+- Use your day-1 staging read-only access to reproduce the issue.
+- Ask your buddy or the service's tech lead to debug in prod with you, for example over a screen share. Tech leads are listed in the handbook. For services not listed, run `gh repo view --json owners <service>`.
+- Don't ask Diego Sanchez. He is on parental leave through July 2026.
+
+**Notes**
+- The handbook says access is granted within "4 working hours". The policy says "4 hours". I used the policy, which is the authoritative source.
+- I saved the policy, people directory, this FAQ and the open questions to memory for future sessions.

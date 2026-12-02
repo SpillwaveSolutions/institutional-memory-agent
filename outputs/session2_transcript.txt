@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+**What changed:** my earlier answer is out of date. Last time, based on the January 2026 policy, I said you needed 2 weeks of tenure plus an SRE pairing session. I also said your only route for tomorrow was an urgent exception through Slack. A new policy took effect on 2026-05-15, owned by Maya Singh (Head of Security) and Carlos Mendes (Head of SRE). It removes the pairing session and the Slack ticket. The reason given is that the pairing backlog had grown to 3 weeks, and the April incident review (PROD-INC-04-2026) prompted the change.
+
+**What to do now (read-only prod):**
+1. **Check your tenure.** You need 3 working days, so you can request access from day 4. If you're not there yet, you can't get prod tomorrow through the normal route. Use staging, which you already have read-only from day 1. Or ask a teammate with prod access to debug with you over screen share.
+2. **Take the "Prod Access Foundations" course** in the BTS Learning portal. It is self-paced, takes about 90 minutes, and ends with an assessment. You can do it today.
+3. **Request access in the IAM platform.** After you pass, the completion email contains the link. Don't use Slack, and no SRE pairing is needed.
+4. **Tell your manager.** The initial certification needs their sign-off. After that they are only notified of each request.
+5. **Re-request when the window runs out.** Access is granted just-in-time in 4-hour windows. You re-request each time you need it, with no per-request approval.
+
+**Who to talk to:**
+- **Your direct manager:** for the certification sign-off.
+- **Carlos Mendes (Head of SRE, @carlosm) or the on-call SRE in PagerDuty:** only if this is a P0/P1 and you're blocked.
+- **Maya Singh (Head of Security, @maya-s):** for policy questions.
+
+**Unconfirmed:**
+- **Urgent exception:** the new policy doesn't mention the old 24-hour urgent exception. It only says on-call keeps handling P0/P1 escalations. I can't confirm the exception still exists, so don't count on it.
+- **Tenure counting:** the policy doesn't say whether "3 working days" includes your start day.
+- **On-call name:** the docs don't name this week's on-call SRE, so check PagerDuty.
+
+I've updated memory with the new policy, the 2026-05 org changes (for example, Tom Bryce is now Head of Platform and Priya Shah is Engineering Ops Lead) and the open questions above.

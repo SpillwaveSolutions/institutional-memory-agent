@@ -1,0 +1,30 @@
+{
+  "label": "session1",
+  "session_id": "sesn_01VjidjgkFsdnVF8WRYuxZ4r",
+  "wall_seconds": 30.9,
+  "seconds_to_first_text": 3.6,
+  "input_tokens": 12,
+  "output_tokens": 2928,
+  "cache_read_input_tokens": 41723,
+  "active_seconds": 30.395,
+  "list_cost": {
+    "amount_minor_units": "7",
+    "currency": "USD"
+  },
+  "stop_reason": "end_turn",
+  "errors": [],
+  "memory_ops": [
+    "bash ls -laR /mnt/memory/ ; ls -laR /workspace/docs/",
+    "bash mkdir -p /mnt/memory/institutional-memory/policies /mnt/memory/institutional-memory/people /mnt/memory/institutional-memory/faq",
+    "write /mnt/memory/institutional-memory/policies/prod-access.md",
+    "write /mnt/memory/institutional-memory/people/directory.md",
+    "write /mnt/memory/institutional-memory/faq/new-hire-prod-access.md",
+    "write /mnt/memory/institutional-memory/open-questions.md"
+  ],
+  "memory_files": [
+    "/faq/new-hire-prod-access.md",
+    "/open-questions.md",
+    "/people/directory.md",
+    "/policies/prod-access.md"
+  ]
+}

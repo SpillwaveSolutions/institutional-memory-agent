@@ -56,7 +56,7 @@ Teammates are lovelytics-tito, hartmamt, CptnKirk, and maxsheahan. Assign A to D
 
 ## Step 1. Setup (0-5 min)
 
-**Files:** `requirements.txt`, `.env.example`, `.env` (local only, never committed)
+**Files:** `requirements.txt`, `.env.example`, `.env` (local only, never committed), `env_setup.py` (loads `.env` for every script), `check_setup.py`
 
 ```bash
 git clone https://github.com/SpillwaveSolutions/institutional-memory-agent.git
@@ -64,8 +64,10 @@ cd institutional-memory-agent
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # paste the team workspace key as ANTHROPIC_API_KEY=...
-python -c "import anthropic; print(anthropic.__version__)"
+python check_setup.py      # all lines must say PASS
 ```
+
+One-shot alternative for steps 3-6: `bash scripts/run_core.sh`.
 
 **Acceptance:**
 - The SDK version is 2.16.0 or later. Older SDKs such as 0.36 have no `beta.memory_stores`.
@@ -90,7 +92,7 @@ python -c "import anthropic; print(anthropic.__version__)"
 | Where to request | `#sre-access-requests` ticket, tagging the manager and the SRE on rota | IAM platform, via the link in the completion email |
 | Tenure | 2 weeks | 3 working days (from day 4) |
 | Access shape | Standing access, provisioned within about 4h | Just-in-time, in 4-hour windows, re-requested as needed |
-| Urgent path | On-call SRE grants 24h temp access for a P1, with pairing within 5 working days | Unchanged for P0/P1 escalations through on-call |
+| Urgent path | On-call SRE grants 24h temp access for a P1, with pairing within 5 working days | Not restated. The doc only says on-call still manages P0/P1 escalations, and it supersedes the January policy. An answer that omits the 24h grant is not wrong |
 | Manager | Tagged on the ticket | Notified per request, and signs off only on the initial certification |
 | Owners | Maya Singh (Security) | Maya Singh (Security) and Carlos Mendes (SRE) |
 | Migration | none | Old access lapses after 2026-06-30 without certification |

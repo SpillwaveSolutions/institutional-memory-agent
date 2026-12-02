@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 .agent_id
 .environment_id
 .memory_store_id

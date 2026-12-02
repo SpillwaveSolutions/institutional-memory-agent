@@ -1,0 +1,30 @@
+{
+  "label": "session2",
+  "session_id": "sesn_01KF8sSYDogU281zaSekZHCm",
+  "wall_seconds": 29.8,
+  "seconds_to_first_text": 29.7,
+  "input_tokens": 12,
+  "output_tokens": 3605,
+  "cache_read_input_tokens": 49328,
+  "active_seconds": 29.204,
+  "list_cost": {
+    "amount_minor_units": "7",
+    "currency": "USD"
+  },
+  "stop_reason": "end_turn",
+  "errors": [],
+  "memory_ops": [
+    "bash find /mnt/memory -type f | head -100; echo ---; find /workspace/docs -type f | head -100",
+    "bash cd /mnt/memory/institutional-memory; for f in faq/* open-questions.md people/* policies/*; do echo \"=== $f\"; cat $f; done; ls -R /workspace /mnt/session 2>&1 | head -50",
+    "write /mnt/memory/institutional-memory/policies/prod-access.md",
+    "write /mnt/memory/institutional-memory/faq/new-hire-prod-access.md",
+    "write /mnt/memory/institutional-memory/people/directory.md",
+    "write /mnt/memory/institutional-memory/open-questions.md"
+  ],
+  "memory_files": [
+    "/faq/new-hire-prod-access.md",
+    "/open-questions.md",
+    "/people/directory.md",
+    "/policies/prod-access.md"
+  ]
+}
