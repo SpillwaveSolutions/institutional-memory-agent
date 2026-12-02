@@ -20,13 +20,9 @@ Pick one of these before rehearsal.
 - Right: `less outputs/session2.txt`
 - Bottom: `python inspect_memory.py`, typed and ready
 
-**Option B, the local page.** One browser tab showing both answers side by side and the memory store below, with the lines that changed since session 1 highlighted.
+**Option B, Recall.** The web UI in `web/` (see `web/README.md`). Its Compare view puts two sessions' final answers side by side with cost and time, and its Memory panel shows the file tree and a diff of what a session changed. It needs Node, the API key, and the three IDs from `create_agent.py`. As of its pull request it had not been tested against the live API, so try it once before relying on it.
 
-```bash
-python web/server.py
-```
-
-Then open `http://127.0.0.1:8765`. On a machine without the API key it shows the recorded run and says so. On Rick's machine it reads the memory store live and can run sessions.
+**Fallback, the recorded run.** A private artifact with both answers and the memory store before and after, built from the outputs at commit `b5b68d7`. It needs no key and no server. Max owns it and has to share it before anyone else can open it: https://claude.ai/artifact/898BsRMLhLHDshMXXCj1P7
 
 ## The five beats
 
@@ -77,7 +73,7 @@ The new process:
 
 ### 4. The memory store (30 seconds)
 
-Rick runs `python inspect_memory.py`, or scroll to the memory section of the page.
+Rick runs `python inspect_memory.py`, or open the Memory panel in Recall.
 
 The fact to state: four files after session 1, the same four files after session 2. It rewrote them in place. It did not pile new notes on top of old ones.
 
@@ -129,5 +125,5 @@ Unknown. This run is one question, two rounds, and five documents.
 ## Before you present
 
 - One full rehearsal under 2:15, with commands typed in advance (plan, Step 7).
-- If using the page on Rick's machine, the Run buttons call the real agent. Do not press Run on session 1: it would need a fresh memory store.
-- Have the recorded run open somewhere as a fallback in case the network drops during the live memory read.
+- If presenting from Recall, do not start a new Round 1 session on the demo memory store. It already holds session 2's notes, so it would not be a clean baseline.
+- Have the recorded-run artifact open in a tab as a fallback in case the network drops during the live memory read.
