@@ -1,0 +1,27 @@
+FRAMING
+This is a article diagram for a technical presentation about next steps for the second brain memory backend. Render an illustration of the concept below.
+
+STYLE
+Clean minimalist technical illustration on cream paper. Soft rounded boxes, ink arrows, no decoration. Boxes, arrows, and labels. Labels at least 24 pixels at article scale. Arrows 2 to 3 px. Horizontal text. Landscape layout unless the structure is a tall flowchart. Article density. Clear labels. Limited node count. Key path visually dominant. Still simplified for editorial layout. The image must look like a professionally designed technical illustration, not a diagramming-tool screenshot.
+
+PALETTE
+Background #F2EFE6. Surface #F7F4EA. Primary #C15F3C with text #FFFFFF. Accent #F0D584. Secondary accent #E2D8F0. Success #B6C9A8. Ink arrows #221E18. Muted #8A8376. Text contrast at least 4.5:1.
+
+NEGATIVE LIST
+mermaid or plantuml source syntax ASCII art tiny labels watermarks or logos node IDs as visible labels Do not invent or duplicate nodes. Do not reroute edges. Keep horizontal text. Do not print node IDs as labels. No mermaid syntax such as graph LR, -->, subgraph. No plantuml syntax such as @startuml. No ASCII art. No watermarks or logos. No em dash characters in labels. Do not expose source notation.
+
+DIAGRAM TYPE
+flowchart
+
+LAYOUT HINTS
+Use the following source only as guidance for structure. Convert the visual boxes, arrows, and labels.
+```
+flowchart LR
+  N1[1. brain_context pack<br/>one call, cut round trips] --> N2[2. Session 3 adversarial<br/>and session 4 recall on brain]
+  N2 --> N3[3. Two tenants side by side<br/>prove isolation]
+  N3 --> N4[4. LLM curator on doctor output]
+  N4 --> N5[5. Routine ingest<br/>new docs become WriteEvents]
+  N5 --> N6[6. Topic experts per catalog<br/>sub-agents over the graph]
+```
+
+Convert the visual boxes, arrows, and labels. The image must show a finished diagram, not Mermaid or PlantUML code.

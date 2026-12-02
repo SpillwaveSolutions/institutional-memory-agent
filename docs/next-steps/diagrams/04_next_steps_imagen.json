@@ -1,0 +1,31 @@
+{
+  "source": "04_next_steps.mmd",
+  "theme": "claude-clay",
+  "density": "article",
+  "hash": "8a13ab235f5e88e24cf9547ffed14f8372392e10b86368350f74ce8aca3567a0",
+  "kind_of_diagram": "flowchart",
+  "language": "mermaid",
+  "nodes": [
+    "1. brain_context pack<br/>one call, cut round trips",
+    "2. Session 3 adversarial<br/>and session 4 recall on brain",
+    "3. Two tenants side by side<br/>prove isolation",
+    "4. LLM curator on doctor output",
+    "5. Routine ingest<br/>new docs become WriteEvents",
+    "6. Topic experts per catalog<br/>sub-agents over the graph"
+  ],
+  "edges": 5,
+  "png": "04_next_steps_imagen.png",
+  "prompt": "04_next_steps_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "4:3",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

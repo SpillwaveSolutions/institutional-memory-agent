@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "nodes": [
+    "1. brain_context pack<br/>one call, cut round trips",
+    "2. Session 3 adversarial<br/>and session 4 recall on brain",
+    "3. Two tenants side by side<br/>prove isolation",
+    "4. LLM curator on doctor output",
+    "5. Routine ingest<br/>new docs become WriteEvents",
+    "6. Topic experts per catalog<br/>sub-agents over the graph"
+  ],
+  "edges": 5,
+  "misses": [],
+  "note": "Mechanical checks only. A vision pass must confirm every source label is readable text and that no source syntax is visible."
+}

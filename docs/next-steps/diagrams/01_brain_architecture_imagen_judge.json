@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "nodes": [
+    "Operator<br/>CLI or Recall UI",
+    "Host process<br/>session runner or Next.js route",
+    "Managed Agents session<br/>Sonnet 5.5, no memory mount",
+    "Round docs<br/>Files API mount",
+    "brain tools<br/>overview, search, read,<br/>write, supersede, flag",
+    "PKC write path<br/>write_knowledge, scrub_text,<br/>typed links, catalogs",
+    "Second brain<br/>brains/tenant, OKF Markdown + git",
+    "validate + doctor<br/>after every session"
+  ],
+  "edges": 9,
+  "misses": [],
+  "note": "Mechanical checks only. A vision pass must confirm every source label is readable text and that no source syntax is visible."
+}
