@@ -56,7 +56,7 @@ Teammates are lovelytics-tito, hartmamt, CptnKirk, and maxsheahan. Assign A to D
 
 ## Step 1. Setup (0-5 min)
 
-**Files:** `requirements.txt`, `.env.example`, `.env` (local only, never committed)
+**Files:** `requirements.txt`, `.env.example`, `.env` (local only, never committed), `env_setup.py` (loads `.env` for every script), `check_setup.py`
 
 ```bash
 git clone https://github.com/SpillwaveSolutions/institutional-memory-agent.git
@@ -64,8 +64,10 @@ cd institutional-memory-agent
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # paste the team workspace key as ANTHROPIC_API_KEY=...
-python -c "import anthropic; print(anthropic.__version__)"
+python check_setup.py      # all lines must say PASS
 ```
+
+One-shot alternative for steps 3-6: `bash scripts/run_core.sh`.
 
 **Acceptance:**
 - The SDK version is 2.16.0 or later. Older SDKs such as 0.36 have no `beta.memory_stores`.

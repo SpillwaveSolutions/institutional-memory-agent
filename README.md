@@ -29,10 +29,17 @@ Plus:
 git clone <this repo> && cd institutional-memory-agent
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # anthropic>=2.16 (Managed Agents + memory stores)
-cp .env.example .env                     # put ANTHROPIC_API_KEY in .env
+cp .env.example .env                     # put ANTHROPIC_API_KEY in .env (gitignored, never committed)
+python check_setup.py                    # SDK version, .env gitignored, key works, model available
 ```
 
+Every script loads the key from the repo's `.env` via `env_setup.py`, whatever directory you run from. A key exported in your shell takes precedence.
+
 ## Run the demo
+
+Core build (plan steps 3-6) in one go: `bash scripts/run_core.sh` (then `bash scripts/compare.sh` any time).
+
+Or step by step:
 
 ```bash
 python create_agent.py                   # agent (Sonnet 5.5), offline env, empty memory store

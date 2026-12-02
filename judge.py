@@ -18,15 +18,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from env_setup import require_api_key  # loads .env
+
 from anthropic import Anthropic
 from pydantic import BaseModel
 
-try:
-    from dotenv import load_dotenv
-
-    load_dotenv()
-except ImportError:
-    pass
 
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "claude-sonnet-5-5")
 OUT = Path("outputs")
@@ -108,6 +104,7 @@ def main() -> None:
     if not labels:
         raise SystemExit("No outputs to judge. Run the session scripts first.")
 
+    require_api_key()
     client = Anthropic()
     truth = ground_truth()
     rows = []

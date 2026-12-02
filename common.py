@@ -16,14 +16,9 @@ import json
 import time
 from pathlib import Path
 
+from env_setup import require_api_key  # loads .env before the client is built
+
 from anthropic import Anthropic
-
-try:
-    from dotenv import load_dotenv
-
-    load_dotenv()
-except ImportError:  # python-dotenv is optional
-    pass
 
 OUTPUT_DIR = Path("outputs")
 
@@ -35,6 +30,7 @@ TEST_QUESTION = (
 
 
 def require_ids() -> dict[str, str]:
+    require_api_key()
     ids = {}
     for name in ("agent_id", "environment_id", "memory_store_id"):
         p = Path(f".{name}")

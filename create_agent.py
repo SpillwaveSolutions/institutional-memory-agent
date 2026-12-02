@@ -18,14 +18,10 @@ Usage:
 import os
 from pathlib import Path
 
+from env_setup import require_api_key  # loads .env
+
 from anthropic import Anthropic
 
-try:
-    from dotenv import load_dotenv
-
-    load_dotenv()
-except ImportError:
-    pass
 
 AGENT_MODEL = os.environ.get("AGENT_MODEL", "claude-sonnet-5-5")
 STORE_NAME = "institutional-memory"
@@ -84,8 +80,7 @@ if any, are mounted under /workspace/docs/.
 
 
 def main() -> None:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        raise SystemExit("Set ANTHROPIC_API_KEY (in .env or the shell) before running.")
+    require_api_key()
 
     client = Anthropic()
 
