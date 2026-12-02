@@ -25,7 +25,7 @@ from pydantic import BaseModel
 
 
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "claude-opus-5-5")
-OUT = Path("outputs")
+OUT = Path(os.environ.get("OUTPUT_DIR", "outputs"))  # OUTPUT_DIR=outputs/second_brain judges the brain run
 RUBRIC = json.loads(Path("eval/rubric.json").read_text())
 
 JUDGE_SYSTEM = """\
