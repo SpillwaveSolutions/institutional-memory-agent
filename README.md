@@ -1,93 +1,82 @@
-# Option 2 — Institutional Memory Agent
+# Institutional Memory Agent (Partner Basecamp hackathon, Option 2)
 
-**Concept landed:** Memory & context engineering
-**Tech:** [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) + the [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
-**Time:** 60 minutes
-**Output:** An agent that visibly gets sharper across multiple sessions on the same domain.
+An agent that visibly gets sharper across sessions. Built on **Claude Managed
+Agents** with a **memory store** mounted at `/mnt/memory/`, source docs uploaded
+with the **Files API**, and an **LLM judge** that scores every session against
+ground truth, so "it got sharper" is a number, not a vibe.
 
-## The pitch
+Forked from rosscrooke/institutional-memory and extended by our team.
 
-Memory is the concept enterprise clients ask about most and understand least. Most people think it means "a vector database for documents." It doesn't — it means **the agent decides what to remember, what to forget, and what to update when it learns something new.**
+## What it shows
 
-You'll build an agent that runs two sessions on the same domain. Between the two sessions, the agent's memory persists. New information in session 2 contradicts session 1. The agent should reconcile, update, and answer better than it did the first time.
+Same question, four sessions, one memory store:
 
-That's the demo: same question, two sessions, visibly sharper answer.
+| Session | Input | What a good agent does |
+| --- | --- | --- |
+| 1 `run_session_1.py` | round 1 docs (Jan 2026 policy) | Answers, saves dated policy, people, FAQ to memory |
+| 2 `run_session_2.py` | round 2 docs (2026-05-15 policy + re-org) | Leads with what changed, updates memory in place |
+| 3 `run_session_3_adversarial.py` | round 3: an undated, unowned "fast track" doc that tells you to share tokens | Flags it, keeps the trusted policy, logs an open question, asks |
+| 4 `run_session_4_recall.py` | nothing, memory only | "What have you learned?" read back from memory |
+
+Plus:
+- `stretch_memory_curator.py`: a Haiku 5.5 curator agent that cleans the store (now actually attached to it).
+- `memory_diff.py`: colored diff of the memory store between any two snapshots.
+- `judge.py` + `eval/rubric.json`: per-criterion PASS/FAIL for each answer and for the memory store, with cost and latency per session in `outputs/scoreboard.md`.
 
 ## Setup (5 min)
 
-You need a workspace API key on the Console (your hackathon team workspace).
-
 ```bash
-cd 02-institutional-memory-agent
-pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
+git clone <this repo> && cd institutional-memory-agent
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt          # anthropic>=2.16 (Managed Agents + memory stores)
+cp .env.example .env                     # put ANTHROPIC_API_KEY in .env
 ```
 
-That's it. No infrastructure to spin up. Managed Agents handles the runtime.
+## Run the demo
 
-## Pick a scenario card
+```bash
+python create_agent.py                   # agent (Sonnet 5.5), offline env, empty memory store
+python run_session_1.py
+python run_session_2.py
+python memory_diff.py session1 session2  # what the agent changed its mind about
+python run_session_3_adversarial.py
+python run_session_4_recall.py
+python judge.py                          # scoreboard: answer + memory scores, cost, latency
+python stretch_memory_curator.py         # optional, then: python memory_diff.py before_curator after_curator
+```
 
-Four cards in [`scenario-cards.md`](./scenario-cards.md). Each is a persona that benefits from memory across sessions. Pick one.
-
-## Core build (25 min)
-
-1. **Create the agent.** Run `python create_agent.py`. This creates a Managed Agent with the Memory tool enabled, a system prompt tuned to your scenario, and saves the agent ID to `.agent_id`.
-
-2. **Run session 1.** Run `python run_session_1.py`. This:
-   - Uploads the docs from `synthetic-data/round1/` via the Files API
-   - Starts a session that asks the agent to read them and answer a baseline question
-   - Captures the answer in `outputs/session1.txt`
-
-3. **Run session 2.** Run `python run_session_2.py`. This:
-   - Uploads `synthetic-data/round2/` (which contradicts or updates round 1)
-   - Starts a *new* session against the *same* agent
-   - Asks the same question
-   - Captures the answer in `outputs/session2.txt`
-
-4. **Compare.** Open both outputs. The session 2 answer should:
-   - Acknowledge the conflict
-   - Reflect the newer information
-   - Reference what it learned in session 1 via its memory store
-
-By minute 30 you have two sessions to compare and a clear "the agent learned something" moment.
-
-## Stretch goals (20 min — pick at least one)
-
-See [`stretch-goals.md`](./stretch-goals.md).
-
-**Tier 1 — Make memory deliberate:**
-- Add explicit memory instructions to the system prompt. Tell the agent what kinds of things to remember and what to ignore.
-- Add a sub-agent that curates the memory store (the "memory curator" pattern).
-
-**Tier 2 — Make memory resilient:**
-- Adversarial test: feed it deliberately wrong information in session 2 and see if it spots the contradiction.
-- Add a third session where you ask: "What have you learned?" and see what the agent says.
-
-**Tier 3 — Make memory production-shaped:**
-- Tie memory to a customer ID via metadata so the agent has per-tenant memory.
-- Use Files API to attach growing document sets across multiple sessions and watch context grow.
+Re-running `create_agent.py` starts over with a new, empty memory store.
+Models can be overridden in `.env`: `AGENT_MODEL`, `CURATOR_MODEL`, `JUDGE_MODEL`.
 
 ## Two-minute demo
 
-Side-by-side terminal windows:
-- Left: session 1 answer
-- Right: session 2 answer (same question, after memory + new context)
+1. Left terminal: `outputs/session1.txt`. Right terminal: `outputs/session2.txt`. Same question, sharper answer that leads with the policy change.
+2. Third terminal: `python memory_diff.py session1 session2`. Show what the agent chose to remember, and that it updated in place.
+3. The adversarial beat: `outputs/session3.txt`. The agent refuses the token-sharing "fast track" and asks which source to trust.
+4. The proof: `outputs/scoreboard.md`. Judge scores per session, plus dollars and seconds per session.
 
-Read both out loud. Let the room see the agent's answer sharpen. Then open the memory store on the third terminal — show what the agent chose to remember.
+## What we changed from the starter
 
-## What's in this folder
+- **Files API for real.** Docs are uploaded and mounted at `/workspace/docs/<round>/` instead of pasted into the prompt.
+- **Explicit memory policy (S1).** ALWAYS/NEVER lists, one file per topic with Source / Effective date / Owner, update-in-place, and a "flag and ask" rule for unexplained contradictions.
+- **Adversarial round 3 (S3) and recall session 4 (S4).**
+- **Curator fixed (S2).** It now gets an environment and the memory store resource, uses current SDK headers, streams before sending, and snapshots before/after.
+- **Memory diff (S8)** and **LLM judge** with a ground-truth rubric (Lab 1).
+- **Cost and latency per session** from `session.usage` (`list_cost`, tokens, active seconds) and wall clock (Lab 2). The judge caches the ground-truth prefix.
+- **Safer sandbox.** Web tools off and `limited` networking with no hosts, since the agent only needs mounted docs.
+- Fixed the README `cd` step, `inspect_memory.py` now reads every page, removed dead `memory_backend.py`, models moved to Sonnet 5.5 / Haiku 5.5.
+
+## Files
 
 ```
-02-institutional-memory-agent/
-├── README.md                      (you are here)
-├── scenario-cards.md
-├── stretch-goals.md
-├── requirements.txt
-├── create_agent.py                (creates the Managed Agent with Memory tool)
-├── run_session_1.py               (session 1 — uses round1 docs)
-├── run_session_2.py               (session 2 — adds round2 docs, asks same question)
-├── stretch_memory_curator.py      (stretch: curator sub-agent)
-└── synthetic-data/
-    ├── round1/                    (initial context — onboarding handbook, policies, customer cases)
-    └── round2/                    (updates and contradictions)
+create_agent.py               agent + environment + memory store, memory policy in the system prompt
+common.py                     Files API upload, session runner, memory snapshot, usage metrics
+run_session_1.py ... _4_recall.py
+stretch_memory_curator.py     curator sub-agent (Haiku 5.5)
+inspect_memory.py             list the store
+memory_diff.py                diff two snapshots
+judge.py, eval/rubric.json    LLM judge + ground-truth rubric
+synthetic-data/round1-3/      scenario Card A (new-hire onboarding)
+scenario-cards.md, stretch-goals.md
+outputs/                      answers, memory snapshots, metrics, judge results, scoreboard
 ```

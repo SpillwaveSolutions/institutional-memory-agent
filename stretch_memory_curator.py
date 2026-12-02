@@ -1,58 +1,54 @@
 """
-Stretch goal: the Memory Curator sub-agent.
+Stretch S2: the Memory Curator sub-agent (fixed).
 
-After multiple sessions, the main agent's memory store can become messy —
-duplicates, stale facts, contradictions that were never resolved.
+A second, cheaper agent (Claude Haiku 5.5) whose only job is memory hygiene on
+the main agent's store. The original version could never reach the store: it
+created a session with no environment and no memory_store resource, forced an
+old beta header, and opened the event stream after sending. This version
+attaches the store read_write, streams first, and saves a before/after snapshot.
 
-This script creates a SECOND agent whose only job is to curate memory:
-- Read the main agent's memory store
-- Merge duplicates
-- Flag unresolved contradictions
-- Prune anything that's no longer load-bearing
-
-In a real system, you'd run this on a schedule (a Routine!).
+In production you would run this on a schedule (a Managed Agents scheduled
+deployment).
 
 Usage:
     python stretch_memory_curator.py
+    python memory_diff.py before_curator after_curator
 """
-
+import json
 import os
 from pathlib import Path
 
 from anthropic import Anthropic
 
+from common import OUTPUT_DIR, require_ids, snapshot_memory
+
+CURATOR_MODEL = os.environ.get("CURATOR_MODEL", "claude-haiku-5-5")
 
 CURATOR_SYSTEM_PROMPT = """\
-You are the Memory Curator. Your only job is memory hygiene.
+You are the Memory Curator. Your only job is memory hygiene for another agent's
+memory store, mounted under /mnt/memory/.
 
-You have access to another agent's memory store (read/write). On each run:
+On each run:
+1. List and read every file in the store.
+2. Merge duplicates: keep one file per topic, the most recent dated version.
+3. Make sure every policy file states Source, Effective date and Owner. Do not
+   invent values; write "unknown" if missing.
+4. Leave open-questions.md alone except to merge duplicate entries. Never resolve
+   an open question yourself.
+5. Prune: verbatim copies of long documents, one-off conversation snippets,
+   anything that looks like a credential or token, entries fully subsumed by a
+   newer entry.
+6. Finish with a short report: files merged, edited, deleted, and any
+   unresolved contradictions for the operator.
 
-1. List every entry in the store.
-2. Merge any duplicates — keep the most recent version, link the others.
-3. Flag any unresolved contradictions to the operator with a short summary.
-4. Prune anything that is:
-   - More than 90 days old AND not referenced in a recent session
-   - Ephemeral (one-off support tickets, individual conversation snippets)
-   - Subsumed by a more general entry that was added later
-5. Produce a one-paragraph summary of what you did.
-
-Do NOT add new knowledge. Do NOT answer domain questions. You only clean.
+Do NOT add new domain knowledge. Do NOT answer domain questions. You only clean.
 """
 
 
 def main() -> None:
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key:
-        raise SystemExit("Set ANTHROPIC_API_KEY before running.")
+    ids = require_ids()
+    client = Anthropic()
 
-    main_agent_id = Path(".agent_id").read_text().strip()
-
-    client = Anthropic(
-        api_key=api_key,
-        default_headers={"anthropic-beta": "managed-agents-2026-04-01"},
-    )
-
-    # Create the curator agent if it doesn't exist
     curator_path = Path(".curator_agent_id")
     if curator_path.exists():
         curator_id = curator_path.read_text().strip()
@@ -60,53 +56,73 @@ def main() -> None:
     else:
         curator = client.beta.agents.create(
             name="Memory Curator",
-            model="claude-haiku-4-5-20251001",  # Fast, cheap, sufficient for housekeeping
+            model=CURATOR_MODEL,
             system=CURATOR_SYSTEM_PROMPT,
             tools=[
-                {"type": "agent_toolset_20260401"},
+                {
+                    "type": "agent_toolset_20260401",
+                    "default_config": {"enabled": True, "permission_policy": {"type": "always_allow"}},
+                    "configs": [
+                        {"name": "web_fetch", "enabled": False},
+                        {"name": "web_search", "enabled": False},
+                    ],
+                }
             ],
-            metadata={
-                "role": "memory-curator",
-                "for_agent": main_agent_id,
-                "hackathon": "partner-basecamp-2026",
-            },
+            metadata={"role": "memory-curator", "for_agent": ids["agent_id"]},
         )
         curator_id = curator.id
         curator_path.write_text(curator_id)
-        print(f"Curator agent created: {curator_id}")
+        print(f"Curator agent created: {curator_id} ({CURATOR_MODEL})")
 
-    # Run a curation session. In production this would be a scheduled Routine.
-    session = client.beta.sessions.create(agent=curator_id)
-    client.beta.sessions.events.send(
-        session.id,
-        events=[
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    before = snapshot_memory(client, ids["memory_store_id"])
+    (OUTPUT_DIR / "memory_after_before_curator.json").write_text(json.dumps(before, indent=2))
+
+    session = client.beta.sessions.create(
+        agent=curator_id,
+        environment_id=ids["environment_id"],
+        title="Memory curation",
+        resources=[
             {
-                "type": "user.message",
-                "content": [
-                    {
-                        "type": "text",
-                        "text": (
-                            f"Curate the memory store of agent {main_agent_id}. "
-                            "Follow your standard process. Report back when done."
-                        ),
-                    }
-                ],
+                "type": "memory_store",
+                "memory_store_id": ids["memory_store_id"],
+                "access": "read_write",
+                "instructions": "The store you curate. Follow your standard process.",
             }
         ],
     )
 
     print("Curator working...")
-    text_parts = []
-    for event in client.beta.sessions.events.stream(session.id):
-        if event.type == "agent.message_delta":
-            for block in event.delta.content:
-                if block.type == "text_delta":
-                    text_parts.append(block.text)
-        if event.type == "session.status_idle":
-            break
+    parts: list[str] = []
+    with client.beta.sessions.events.stream(session_id=session.id) as stream:
+        client.beta.sessions.events.send(
+            session_id=session.id,
+            events=[
+                {
+                    "type": "user.message",
+                    "content": [{"type": "text", "text": "Curate the memory store now and report back."}],
+                }
+            ],
+        )
+        for event in stream:
+            if event.type == "agent.message":
+                for block in event.content:
+                    if getattr(block, "type", None) == "text":
+                        parts.append(block.text)
+            elif event.type == "agent.tool_use":
+                print(f"  [{getattr(event, 'name', '?')}]", flush=True)
+            elif event.type == "session.status_idle":
+                if getattr(event.stop_reason, "type", None) != "requires_action":
+                    break
+            elif event.type == "session.status_terminated":
+                break
 
-    print("\n=== CURATOR REPORT ===")
-    print("".join(text_parts))
+    after = snapshot_memory(client, ids["memory_store_id"])
+    (OUTPUT_DIR / "memory_after_after_curator.json").write_text(json.dumps(after, indent=2))
+    report = "".join(parts)
+    (OUTPUT_DIR / "curator_report.txt").write_text(report)
+    print("\n=== CURATOR REPORT ===\n" + report)
+    print("\nSee the change: python memory_diff.py before_curator after_curator")
 
 
 if __name__ == "__main__":
