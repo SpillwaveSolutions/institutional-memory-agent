@@ -45,7 +45,7 @@ export function RecallApp() {
   const [memRefresh, setMemRefresh] = useState(0);
   const [view, setView] = useState<"chat" | "compare">("chat");
   const [loadError, setLoadError] = useState<string | null>(null);
-
+  const [memoryFiles, setMemoryFiles] = useState<number | null>(null);
 
   const refreshSessions = useCallback(async () => {
     try {
@@ -185,6 +185,7 @@ export function RecallApp() {
           activeId={sessionId}
           round={round}
           locked={!!sessionId}
+          memoryFiles={memoryFiles}
           onRound={setRound}
           onNew={newSession}
           onSelect={openSession}
@@ -248,7 +249,7 @@ export function RecallApp() {
       </main>
 
       <div className="hidden min-h-0 lg:block">
-        <MemoryPanel sessionId={sessionId} liveOps={liveOps} refreshKey={memRefresh} running={running} />
+        <MemoryPanel sessionId={sessionId} liveOps={liveOps} refreshKey={memRefresh} running={running} onFileCount={setMemoryFiles} />
       </div>
     </div>
   );

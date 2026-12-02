@@ -9,9 +9,12 @@ import { type SessionRow, roundLabel } from "./session-sidebar";
 
 type Transcript = { session: { id: string; round: string | null; usage: UsageInfo }; messages: AgentUIMessage[] };
 
+// Match the CLI scripts: the answer is the text sent after the last tool call, not the commentary between calls.
 function finalAnswer(t: Transcript) {
   const last = [...t.messages].reverse().find((m) => m.role === "assistant");
-  return last?.parts.filter(isTextUIPart).map((p) => p.text).join("\n\n") ?? "";
+  if (!last) return "";
+  const lastTool = last.parts.findLastIndex((p) => p.type === "dynamic-tool");
+  return last.parts.slice(lastTool + 1).filter(isTextUIPart).map((p) => p.text).join("\n\n");
 }
 function question(t: Transcript) {
   const first = t.messages.find((m) => m.role === "user");

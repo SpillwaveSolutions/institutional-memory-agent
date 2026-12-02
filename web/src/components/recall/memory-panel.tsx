@@ -99,7 +99,19 @@ function Diff({ change }: { change: MemoryChange }) {
   );
 }
 
-export function MemoryPanel({ sessionId, liveOps, refreshKey, running }: { sessionId: string | null; liveOps: MemoryOp[]; refreshKey: number; running: boolean }) {
+export function MemoryPanel({
+  sessionId,
+  liveOps,
+  refreshKey,
+  running,
+  onFileCount,
+}: {
+  sessionId: string | null;
+  liveOps: MemoryOp[];
+  refreshKey: number;
+  running: boolean;
+  onFileCount?: (n: number) => void;
+}) {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | undefined>();
@@ -113,13 +125,14 @@ export function MemoryPanel({ sessionId, liveOps, refreshKey, running }: { sessi
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? "Failed to load memory");
       setData(json);
+      onFileCount?.(json.files.length);
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setLoading(false);
     }
-  }, [sessionId]);
+  }, [sessionId, onFileCount]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on session or refresh change

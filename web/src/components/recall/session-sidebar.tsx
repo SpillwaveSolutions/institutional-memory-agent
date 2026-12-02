@@ -46,6 +46,7 @@ export function SessionSidebar({
   activeId,
   round,
   locked,
+  memoryFiles,
   onRound,
   onNew,
   onSelect,
@@ -55,6 +56,7 @@ export function SessionSidebar({
   activeId: string | null;
   round: RoundId | null;
   locked: boolean;
+  memoryFiles: number | null;
   onRound: (r: RoundId | null) => void;
   onNew: () => void;
   onSelect: (id: string) => void;
@@ -79,6 +81,11 @@ export function SessionSidebar({
           </RoundButton>
         </div>
         <p className="text-muted-foreground text-xs leading-relaxed">{round ? ROUNDS[round].blurb : "No new docs. Answers come from memory alone."}</p>
+        {!locked && round === "round1" && !!memoryFiles && (
+          <p className="rounded-lg border border-primary/40 bg-warm-bg p-2.5 text-warm text-xs leading-relaxed">
+            The memory store already holds {memoryFiles} {memoryFiles === 1 ? "file" : "files"}, so this run is not a clean session 1 baseline. The CLI refuses this unless FRESH=1; use a fresh store for the real baseline.
+          </p>
+        )}
         {locked && <p className="text-muted-foreground text-xs">Docs are fixed once a session starts. Start a new session to load other docs.</p>}
       </section>
 
