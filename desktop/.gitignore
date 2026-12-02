@@ -1,0 +1,7 @@
+node_modules/
+# Standalone Next.js server copied in by `bun run build:server` (bundled as a resource).
+/server/
+/test-results/
+/playwright-report/
+/artifacts/
+.mcp.json

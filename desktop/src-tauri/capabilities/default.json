@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Core permissions for the local splash page. The Recall UI itself talks to its own Next.js API over HTTP and needs no Tauri IPC.",
+  "windows": ["main"],
+  "permissions": ["core:default", "opener:default"]
+}

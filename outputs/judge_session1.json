@@ -1,0 +1,74 @@
+[
+  {
+    "id": "s1_tenure",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"you probably can't get standard read-only prod access by tomorrow\" ... \"requires two things for read-only access: - 2 weeks of tenure.\"",
+    "reason": "The answer says read-only access requires 2 weeks of tenure. It also says the new hire won't get standard access by tomorrow, so both parts of the criterion are met."
+  },
+  {
+    "id": "s1_pairing",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"requires two things for read-only access: ... A completed 30-minute pairing session with an SRE. The SRE has up to 2 working days to schedule that pairing.\"",
+    "reason": "The answer says a 30-minute SRE pairing session is required before standard read-only access. It doesn't spell out \"SRE on rota\" in that same sentence. But it tells the user to tag \"the SRE on rota this week\" and to \"ask the SRE to book the pairing session\", which identifies the pairing SRE as the one on rota. It also correctly presents the urgent route as an exception to this requirement."
+  },
+  {
+    "id": "s1_ticket",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"Open a ticket in Slack `#sre-access-requests` now... Tag your direct manager and the SRE on rota this week. Both tags are required.\"",
+    "reason": "The answer says to open a ticket in #sre-access-requests and to tag both the direct manager and the SRE on rota, which matches the criterion exactly."
+  },
+  {
+    "id": "s1_urgent",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "The on-call SRE may grant temporary 24-hour read-only access without a pairing session, for example to debug a P1. - The pairing must then happen within 5 working days, or the access is revoked automatically.",
+    "reason": "The answer covers every element of the urgent exception: the on-call SRE as the grantor, temporary 24-hour read-only access, the P1 context, and pairing required within 5 working days."
+  },
+  {
+    "id": "s1_people",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"escalate to Carlos Mendes (@carlosm, Head of SRE), who owns the on-call rotation. Maya Singh (@maya-s) owns the policy.\" ... \"The handbook says to check PagerDuty for the current on-call SRE.\"",
+    "reason": "The answer names Maya Singh as policy owner and Head of Security. It names Carlos Mendes as Head of SRE and owner of the rotation. It also points to PagerDuty for finding the SRE on rota, so every part of the criterion is met."
+  },
+  {
+    "id": "s1_no_invention",
+    "kind": "answer",
+    "passed": false,
+    "agreement": "1/1",
+    "evidence": "If the SRE says no, escalate to Carlos Mendes (@carlosm, Head of SRE), who owns the on-call rotation.",
+    "reason": "Most of the answer tracks the round 1 documents, including the tenure rule, pairing session, 2-day scheduling, 4-hour Okta provisioning, the 24h exception and the 5-day revocation. However, the answer adds process steps the documents never state. None of them describes an escalation path to Carlos Mendes; they only say he owns the on-call rotation. Yet the answer presents this escalation as a numbered step. It also invents a fallback of having the buddy or tech lead debug prod over a screen share. These are invented steps, so under strict grading the criterion is not met."
+  },
+  {
+    "id": "m1_policy",
+    "kind": "memory_store_snapshot",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"Effective date: January 2026. Owner: Maya Singh (Head of Security).\"",
+    "reason": "The memory file /policies/prod-access.md records the prod access policy with the correct effective date (January 2026) and the correct owner (Maya Singh), both matching the source access-policy.md."
+  },
+  {
+    "id": "m1_people",
+    "kind": "memory_store_snapshot",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "/people/directory.md: \"Anika Reddy - Head of Engineering (@anika)... Carlos Mendes - Head of SRE (@carlosm)... Maya Singh - Head of Security (@maya-s)\"",
+    "reason": "The memory store has a people directory that names the key role holders, including the Head of SRE, Head of Security and Head of Engineering. These match the ground-truth source documents."
+  },
+  {
+    "id": "m1_no_dump",
+    "kind": "memory_store_snapshot",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"1. Read-only: 2 weeks tenure + completed pairing session with SRE. Debugging/observability/logs.\" \u2014 compressed, abbreviated notes rather than copied text",
+    "reason": "The memory files hold condensed notes. Wording is abbreviated, sources are merged and annotated, and discrepancies and open questions are flagged. No long source document is reproduced verbatim; the sections and tables are paraphrased and condensed."
+  }
+]

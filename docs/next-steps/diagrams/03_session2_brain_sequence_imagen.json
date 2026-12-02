@@ -1,0 +1,31 @@
+{
+  "source": "03_session2_brain_sequence.mmd",
+  "theme": "claude-clay",
+  "density": "article",
+  "hash": "d99421ebba0fed99dee1d2241b0cc3ea5bfd29da5571964bf34cf7c8657facfc",
+  "kind_of_diagram": "sequence",
+  "language": "mermaid",
+  "nodes": [
+    "Managed Agents",
+    "git",
+    "in place",
+    "A",
+    "H",
+    "B"
+  ],
+  "edges": 9,
+  "png": "03_session2_brain_sequence_imagen.png",
+  "prompt": "03_session2_brain_sequence_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "4:3",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

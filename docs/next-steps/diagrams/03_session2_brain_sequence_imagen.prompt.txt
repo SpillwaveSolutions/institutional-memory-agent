@@ -1,0 +1,36 @@
+FRAMING
+This is a article diagram for a technical presentation about session 2 brain tool call sequence. Render an illustration of the concept below.
+
+STYLE
+Clean minimalist technical illustration on cream paper. Soft rounded boxes, ink arrows, no decoration. Boxes, arrows, and labels. Labels at least 24 pixels at article scale. Arrows 2 to 3 px. Horizontal text. Landscape layout unless the structure is a tall flowchart. Article density. Clear labels. Limited node count. Key path visually dominant. Still simplified for editorial layout. The image must look like a professionally designed technical illustration, not a diagramming-tool screenshot.
+
+PALETTE
+Background #F2EFE6. Surface #F7F4EA. Primary #C15F3C with text #FFFFFF. Accent #F0D584. Secondary accent #E2D8F0. Success #B6C9A8. Ink arrows #221E18. Muted #8A8376. Text contrast at least 4.5:1.
+
+NEGATIVE LIST
+mermaid or plantuml source syntax ASCII art tiny labels watermarks or logos node IDs as visible labels Preserve call order on lifelines. Do not invent actors. Keep request and response direction correct. No mermaid syntax such as graph LR, -->, subgraph. No plantuml syntax such as @startuml. No ASCII art. No watermarks or logos. No em dash characters in labels. Do not expose source notation.
+
+DIAGRAM TYPE
+sequence
+
+LAYOUT HINTS
+Use the following source only as guidance for structure. Convert the visual boxes, arrows, and labels.
+```
+sequenceDiagram
+  participant A as Agent (Managed Agents)
+  participant H as Host brain tools
+  participant B as Second brain (git)
+  A->>H: brain_overview
+  H-->>A: 4 concepts, one line each
+  A->>H: brain_read x4
+  A->>A: read round 2 docs
+  A->>H: brain_write new policy 2026-05-15
+  H->>B: write_knowledge + WriteEvent
+  A->>H: brain_supersede old policy
+  H->>B: truth_state superseded + supersedes edge
+  A->>H: brain_write playbook and people (in place)
+  H->>B: validate, doctor, git commit
+  A-->>A: answer leads with what changed
+```
+
+Convert the visual boxes, arrows, and labels. The image must show a finished diagram, not Mermaid or PlantUML code.

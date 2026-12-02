@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recall</title>
+    <style>
+      :root { color-scheme: light dark; --bg: #faf9f7; --fg: #1f1e1d; --muted: #6b6862; --err: #b3261e; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #1a1918; --fg: #ece9e4; --muted: #9a958d; --err: #f2b8b5; } }
+      html, body { height: 100%; margin: 0; }
+      body { display: grid; place-items: center; background: var(--bg); color: var(--fg);
+             font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      main { max-width: 34rem; padding: 2rem; text-align: center; }
+      h1 { font-size: 1.6rem; letter-spacing: -0.01em; margin: 0 0 .25rem; }
+      p { color: var(--muted); margin: .25rem 0; }
+      .spinner { width: 22px; height: 22px; margin: 1.25rem auto 0; border-radius: 50%;
+                 border: 2px solid var(--muted); border-top-color: transparent; animation: spin .8s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      #error { display: none; color: var(--err); text-align: left; white-space: pre-wrap; margin-top: 1rem; }
+      body[data-state="error"] .spinner { display: none; }
+      body[data-state="error"] #error { display: block; }
+    </style>
+  </head>
+  <body data-state="starting">
+    <main>
+      <h1>Recall</h1>
+      <p id="status" role="status">Starting the memory agent server…</p>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="error" role="alert"></p>
+    </main>
+    <script>
+      // Called from Rust (lib.rs show_error) when the server cannot start.
+      window.recallError = function (message) {
+        document.body.dataset.state = "error";
+        document.getElementById("status").textContent = "Recall could not start.";
+        document.getElementById("error").textContent = message;
+      };
+    </script>
+  </body>
+</html>

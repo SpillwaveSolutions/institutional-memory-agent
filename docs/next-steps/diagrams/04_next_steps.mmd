@@ -1,0 +1,6 @@
+flowchart LR
+  N1[1. brain_context pack<br/>one call, cut round trips] --> N2[2. Session 3 adversarial<br/>and session 4 recall on brain]
+  N2 --> N3[3. Two tenants side by side<br/>prove isolation]
+  N3 --> N4[4. LLM curator on doctor output]
+  N4 --> N5[5. Routine ingest<br/>new docs become WriteEvents]
+  N5 --> N6[6. Topic experts per catalog<br/>sub-agents over the graph]

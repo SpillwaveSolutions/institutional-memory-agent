@@ -1,0 +1,10 @@
+flowchart LR
+  U[Operator<br/>CLI or Recall UI] --> H[Host process<br/>session runner or Next.js route]
+  H -->|sessions.create, user.message| MA[Managed Agents session<br/>Sonnet 5.5, no memory mount]
+  MA -->|reads| D[Round docs<br/>Files API mount]
+  MA -->|agent.custom_tool_use| H
+  H -->|user.custom_tool_result| MA
+  H --> T[brain tools<br/>overview, search, read,<br/>write, supersede, flag]
+  T --> P[PKC write path<br/>write_knowledge, scrub_text,<br/>typed links, catalogs]
+  P --> B[(Second brain<br/>brains/tenant, OKF Markdown + git)]
+  B --> Q[validate + doctor<br/>after every session]

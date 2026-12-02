@@ -32,6 +32,16 @@ Get the IDs from the repo root after `python create_agent.py`:
 Set `RECALL_MOCK=1` to run a scripted, offline session 2 with no API calls (UI work or a
 demo fallback).
 
+## Second-brain backend
+
+Set `MEMORY_BACKEND=second_brain` to run the same UI on Rick's second brain (a
+project-knowledge-capture bundle in `../brains/<tenant>/`) instead of the memory store.
+The chat route answers the agent's `brain_*` custom tools by calling
+`python -m second_brain.cli`, commits the brain once per turn (tagged with the session),
+and the memory panel reads files, per-session diffs and a **Graph** tab (typed concepts,
+superseded ones struck through, `supersedes` edges) from the brain's git history.
+Runs locally or in the desktop app; not on Vercel (it needs Python and a writable brain).
+
 ## Deploy on Vercel
 
 Import the repo, set **Root Directory** to `web`, keep "Include files outside the root

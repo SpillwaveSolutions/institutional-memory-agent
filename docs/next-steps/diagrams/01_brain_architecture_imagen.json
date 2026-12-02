@@ -1,0 +1,33 @@
+{
+  "source": "01_brain_architecture.mmd",
+  "theme": "claude-clay",
+  "density": "article",
+  "hash": "02b79fce173272f94f4a4259971e148bc146dd3dc5aa0323b4871f10dcf8880b",
+  "kind_of_diagram": "flowchart",
+  "language": "mermaid",
+  "nodes": [
+    "Operator<br/>CLI or Recall UI",
+    "Host process<br/>session runner or Next.js route",
+    "Managed Agents session<br/>Sonnet 5.5, no memory mount",
+    "Round docs<br/>Files API mount",
+    "brain tools<br/>overview, search, read,<br/>write, supersede, flag",
+    "PKC write path<br/>write_knowledge, scrub_text,<br/>typed links, catalogs",
+    "Second brain<br/>brains/tenant, OKF Markdown + git",
+    "validate + doctor<br/>after every session"
+  ],
+  "edges": 9,
+  "png": "01_brain_architecture_imagen.png",
+  "prompt": "01_brain_architecture_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "4:3",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+
+
+
+
+
+
+
+
+My second brain was empty at the start, so this answer comes only from the three documents in `/workspace/docs/round1/`. They are the Production Access Policy (effective January 2026, owned by Maya Singh), Onboarding Handbook v4.2 and the Team Directory.
+
+**You probably can't get read-only prod access by tomorrow through the normal route.** The policy requires 2 weeks of tenure and a completed pairing session with an SRE. New joiners don't get prod access on day 1. Only the urgent exception below could change that.
+
+**If your issue is a P1-type incident (the urgent exception):**
+1. Ask the on-call SRE for temporary 24-hour read-only access. They can grant it without a pairing session.
+2. Find who is on call this week in the PagerDuty on-call schedule.
+3. Do the pairing session within 5 working days, or the access is revoked automatically.
+4. Tag your manager in the request as well.
+
+**If it isn't a P1, or once you pass 2 weeks (the standard route):**
+1. Open a ticket in the `#sre-access-requests` Slack channel.
+2. Tag your direct manager and the SRE on rota that week.
+3. The SRE schedules a 30-minute pairing session within 2 working days.
+4. After the pairing, the SRE files the access in Okta. It usually comes through within about 4 hours.
+
+**Who to talk to:**
+- **Your manager:** you tag them on the ticket.
+- **The on-call SRE for the week:** they handle ad-hoc access requests and pairing for new hires. The SREs are Liu Wei, Sarah Hofmann and Rachel Wong. Don't tag Diego Sanchez, who is on parental leave through July 2026.
+- **Carlos Mendes (@carlosm), Head of SRE:** he owns the on-call rotation, so go to him if you can't tell who is on call or the SRE doesn't respond.
+- **Maya Singh (@maya-s), Head of Security:** she owns the policy. Only go to her if you need a policy question settled.
+
+**For tomorrow's debugging:**
+- Use the staging read-only access you got on day 1.
+- Pair with your buddy or an engineer who already has prod access.
+- Ask the owning team's tech lead for help, for example Yuki Tanaka for auth, signing and tenant-config, or Tom Bryce for payment-service.
+
+The handbook words a few details slightly differently from the policy. It says "IAM tool" instead of Okta, "4 working hours" instead of about 4 hours, and read-write needs only SRE sign-off. I followed the policy because it is the authoritative source.
+
+I saved the policy, the key people and roles, a summary of the handbook, and a FAQ for this question to memory.

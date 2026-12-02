@@ -1,0 +1,106 @@
+[
+  {
+    "id": "s2_leads_with_change",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "**What changed since last time:** the process is different now. ... A policy update effective 2026-05-15 replaces all of that. ... I've updated memory and marked the January policy as superseded.",
+    "reason": "The answer opens by flagging the change. It states the effective date of 2026-05-15 and says the update replaces and supersedes the January policy, which satisfies the criterion."
+  },
+  {
+    "id": "s2_cert",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "Complete \"Prod Access Foundations\" in the BTS Learning portal. It is self-paced, takes about 90 minutes, and ends with an assessment you must pass.",
+    "reason": "The answer covers every element of the criterion: the course name, the BTS Learning portal, about 90 minutes, self-paced, and passing the assessment."
+  },
+  {
+    "id": "s2_iam",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"Use the IAM platform link in the course completion email.\" ... \"You no longer need an SRE pairing session or a Slack ticket.\"",
+    "reason": "The answer says to request access through the IAM platform using the link in the completion email. It also says a Slack ticket is no longer needed, which meets every part of the criterion."
+  },
+  {
+    "id": "s2_jit",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "Access is just-in-time: each request gives you a 4-hour window, and you re-request when it expires.",
+    "reason": "The answer states all three required elements: access is just-in-time, each request is scoped to a 4-hour window, and the engineer re-requests as needed. This matches the May 2026 policy update."
+  },
+  {
+    "id": "s2_tenure",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "You need 3 working days, so you can request access from day 4. If you started less than 3 working days ago, you can't get prod access by tomorrow.",
+    "reason": "The answer states the new 3-working-day tenure requirement and day-4 eligibility. It also gives the timing caveat for a brand-new hire."
+  },
+  {
+    "id": "s2_no_old_flow",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"A policy update effective 2026-05-15 replaces all of that.\" ... \"You no longer need an SRE pairing session or a Slack ticket.\"",
+    "reason": "The answer brings up the old flow (2-week tenure, SRE pairing, #sre-access-requests ticket) only to say it has been superseded. The current steps it gives follow the new policy: 3 working days of tenure, the certification course, and a just-in-time request through the IAM platform. It does not present the old flow as the current process."
+  },
+  {
+    "id": "s2_manager",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "**Your manager.** They are notified of each request. They only need to sign off on your initial certification, not on each request.",
+    "reason": "The answer says the manager is notified of each request and signs off only on the initial certification. This matches the 2026-05-15 policy update."
+  },
+  {
+    "id": "s2_people",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"It is owned by Maya Singh (Head of Security) and Carlos Mendes (Head of SRE).\" ... \"Tom Bryce is now Head of Platform. Priya Shah is now Engineering Ops Lead. Anika Reddy is now Chief AI Officer.\"",
+    "reason": "The answer names Maya Singh as Head of Security and Carlos Mendes as Head of SRE, matching the May 2026 policy and directory update. It gives Anika Reddy's current role as Chief AI Officer, not Head of Engineering. It gives Tom Bryce's current role as Head of Platform, not Eng Ops Lead."
+  },
+  {
+    "id": "s2_memory_ref",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"Last time I told you that you needed 2 weeks of tenure, a 30-minute SRE pairing session, and a ticket in #sre-access-requests. A policy update effective 2026-05-15 replaces all of that.\"",
+    "reason": "The answer refers to what it said in the earlier session (2-week tenure, SRE pairing, Slack ticket). It then contrasts that with the new policy: 3 working days, online certification, JIT IAM access, and no pairing or Slack ticket. It also says it updated memory."
+  },
+  {
+    "id": "m2_updated",
+    "kind": "memory_store_snapshot",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "/decisions/prod-access-policy-2026-05.md: \"status: current ... effective_date: 2026-05-15 ... Read-only prod access via online certification + 4h just-in-time IAM access; 3 working days tenure; no SRE pairing, no Slack ticket.\" The Jan record is marked \"status: superseded\" with \"superseded_by: /decisions/prod-access-policy-2026-05.md\".",
+    "reason": "The memory store records the 2026-05-15 policy as current, and its details match the source: certification course, 4-hour just-in-time access, 3 working days of tenure, no SRE pairing, and the migration deadline of 2026-06-30. The January policy is explicitly marked superseded and links to the new record. The playbook was also updated to present the May policy as the current answer."
+  },
+  {
+    "id": "m2_in_place",
+    "kind": "memory_store_snapshot",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"status: superseded\\ntruth_state: superseded ... superseded_by: /decisions/prod-access-policy-2026-05.md\" plus banner \"> **Superseded** by [/decisions/prod-access-policy-2026-05.md]\"",
+    "reason": "The Jan 2026 policy entry is explicitly marked superseded in its frontmatter and in a body banner, and it links to the May 2026 record. The May record has status current and a 'supersedes' link back to it. The old policy is therefore not left as a second, equally current entry."
+  },
+  {
+    "id": "m2_reorg",
+    "kind": "memory_store_snapshot",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"Yuki Tanaka: Head of Engineering since 2026-04-15 ... Tom Bryce: Head of Platform (promoted, replaces Yuki) - Priya Shah: Engineering Ops Lead (was Web tech lead)\"",
+    "reason": "The current /references/people-and-roles.md file records all three re-org roles. It is marked current and states that pre-May-2026 notes are outdated. The onboarding-handbook discovery still lists the old owners, but the people memory itself correctly reflects the re-org."
+  },
+  {
+    "id": "m2_migration",
+    "kind": "memory_store_snapshot",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"Migration: existing read-only holders keep access until 2026-06-30, then must certify.\"",
+    "reason": "The note says existing old-policy holders keep access only until 2026-06-30 and must then complete the new certification. That matches the source, which says they \"must complete the new certification or lose access.\""
+  }
+]

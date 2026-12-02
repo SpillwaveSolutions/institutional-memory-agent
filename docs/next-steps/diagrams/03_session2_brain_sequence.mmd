@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant A as Agent (Managed Agents)
+  participant H as Host brain tools
+  participant B as Second brain (git)
+  A->>H: brain_overview
+  H-->>A: 4 concepts, one line each
+  A->>H: brain_read x4
+  A->>A: read round 2 docs
+  A->>H: brain_write new policy 2026-05-15
+  H->>B: write_knowledge + WriteEvent
+  A->>H: brain_supersede old policy
+  H->>B: truth_state superseded + supersedes edge
+  A->>H: brain_write playbook and people (in place)
+  H->>B: validate, doctor, git commit
+  A-->>A: answer leads with what changed

@@ -7,3 +7,6 @@
 .curator_agent_id
 .venv/
 __pycache__/
+.brain_ids.json
+brains/
+.vendor/

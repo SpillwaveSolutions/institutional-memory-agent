@@ -2,6 +2,7 @@ import type { BetaManagedAgentsMemoryVersion } from "@anthropic-ai/sdk/resources
 import { safe } from "@/lib/route";
 import { MOCK, mockMemory } from "@/lib/mock";
 import { anthropic, ids } from "@/lib/anthropic";
+import { BRAIN, brainMemory } from "@/lib/brain";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,6 +30,8 @@ export const GET = safe(async function getHandler(req: Request) {
   const sessionId = new URL(req.url).searchParams.get("sessionId");
   if (sessionId && !/^[A-Za-z0-9_-]+$/.test(sessionId)) return Response.json({ error: "Bad id" }, { status: 400 });
   if (MOCK) return Response.json(sessionId ? mockMemory : { ...mockMemory, changes: [] });
+  // Same {files, changes, versionCount} shape from the brain's git history, plus a concept graph.
+  if (BRAIN) return Response.json(await brainMemory(sessionId));
   const store = ids.memoryStoreId;
 
   const [items, allVersions] = await Promise.all([

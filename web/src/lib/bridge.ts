@@ -6,6 +6,7 @@ import type {
 } from "@anthropic-ai/sdk/resources/beta/sessions/events";
 import type { AgentUIMessage, MemoryOp } from "./agent-types";
 import { MEMORY_MOUNT } from "./anthropic";
+import { brainOp } from "./brain";
 
 type Writer = Pick<UIMessageStreamWriter<AgentUIMessage>, "write">;
 type AnyEvent = BetaManagedAgentsStreamSessionEvents | BetaManagedAgentsSessionEvent;
@@ -50,6 +51,7 @@ export class EventMapper {
   private finishedText = new Set<string>();
   private seen = new Set<string>();
   private toolNames = new Map<string, string>();
+  private customDone = new Set<string>();
   memoryWrites = 0;
 
   constructor(private writer: Writer, private opts: { live: boolean }) {}
@@ -126,6 +128,24 @@ export class EventMapper {
         if (this.opts.live) this.status(p ? (memoryKind(event.name, input) === "write" ? "Writing memory" : "Reading memory") : `Running ${event.name}`);
         return null;
       }
+      case "agent.custom_tool_use": {
+        // Second-brain tools run on this host, not in the sandbox.
+        const input = (event.input ?? {}) as Record<string, unknown>;
+        this.toolNames.set(event.id, event.name);
+        w.write({ type: "start-step" });
+        w.write({ type: "tool-input-available", toolCallId: event.id, toolName: event.name, input, dynamic: true });
+        const op = brainOp(event.name, input);
+        if (op) {
+          if (op.kind === "write") this.memoryWrites++;
+          w.write({ type: "data-memory", id: `mem-${event.id}`, data: { toolCallId: event.id, tool: event.name, path: op.path, kind: op.kind } });
+        }
+        if (this.opts.live) this.status(op?.kind === "write" ? "Writing to second brain" : "Reading second brain");
+        return null;
+      }
+      case "user.custom_tool_result": {
+        this.customToolResult(event.custom_tool_use_id, blocksToText(event.content), !!event.is_error);
+        return null;
+      }
       case "agent.tool_result":
       case "agent.mcp_tool_result": {
         const output = blocksToText(event.content);
@@ -156,6 +176,16 @@ export class EventMapper {
       default:
         return null;
     }
+  }
+
+  /** Result of a host-run custom tool. Live runs call this directly; replays get it from the echoed event. */
+  customToolResult(toolCallId: string, output: string, isError: boolean) {
+    if (this.customDone.has(toolCallId)) return;
+    this.customDone.add(toolCallId);
+    const w = this.writer;
+    if (isError) w.write({ type: "tool-output-error", toolCallId, errorText: output || "Tool error", dynamic: true });
+    else w.write({ type: "tool-output-available", toolCallId, output: output.slice(0, MAX_OUTPUT), dynamic: true });
+    w.write({ type: "finish-step" });
   }
 
   closeOpen() {

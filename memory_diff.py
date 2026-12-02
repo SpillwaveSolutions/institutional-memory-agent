@@ -4,15 +4,17 @@ session scripts (outputs/memory_after_<label>.json) and prints what changed.
 
 Usage:
     python memory_diff.py session1 session2
+    OUTPUT_DIR=outputs/second_brain python memory_diff.py   # second-brain run
 """
 import difflib
 import json
+import os
 import sys
 from pathlib import Path
 
 
 def load(label: str) -> dict[str, str]:
-    p = Path("outputs") / f"memory_after_{label}.json"
+    p = Path(os.environ.get("OUTPUT_DIR", "outputs")) / f"memory_after_{label}.json"
     if not p.exists():
         raise SystemExit(f"Missing {p}. Run that session first.")
     return json.loads(p.read_text())

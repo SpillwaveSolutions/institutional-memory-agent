@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "nodes": [
+    "DecisionRecord<br/>Prod access policy Jan 2026<br/>truth_state: superseded",
+    "DecisionRecord<br/>Prod access policy 2026-05-15<br/>current",
+    "Playbook<br/>New joiner needs read-only prod access",
+    "Reference<br/>Key people and roles May 2026",
+    "Discovery<br/>Onboarding handbook v4.2",
+    "Discovery<br/>Round 2 docs summary"
+  ],
+  "edges": 5,
+  "misses": [],
+  "note": "Mechanical checks only. A vision pass must confirm every source label is readable text and that no source syntax is visible."
+}

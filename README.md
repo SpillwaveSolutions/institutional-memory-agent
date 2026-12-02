@@ -73,6 +73,20 @@ Models (latest generation): agent `claude-sonnet-5-5`, curator `claude-haiku-5-5
 - **Safer sandbox.** Web tools off and `limited` networking with no hosts, since the agent only needs mounted docs.
 - Fixed the README `cd` step, `inspect_memory.py` now reads every page, removed dead `memory_backend.py`, models moved to Sonnet 5.5 / Haiku 5.5.
 
+## Variant: Rick's second brain as the memory store
+
+Branch `second-brain-memory` swaps the Managed Agents memory store for a
+[project-knowledge-capture](https://github.com/SpillwaveSolutions/project-knowledge-capture)
+(OKF) bundle reached through six custom tools. Same agent model, docs and question.
+
+```bash
+bash scripts/run_second_brain.sh          # setup PKC, create agent, sessions 1-2, judge both backends, compare
+python run_brain_session.py 1 --tenant globex   # per-tenant brain in brains/globex/
+OUTPUT_DIR=outputs/second_brain python memory_diff.py
+```
+
+Design, results and tradeoffs: [docs/second-brain-memory.md](docs/second-brain-memory.md).
+
 ## Files
 
 ```

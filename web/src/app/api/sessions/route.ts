@@ -1,17 +1,18 @@
 import { safe } from "@/lib/route";
 import { MOCK } from "@/lib/mock";
 import { anthropic, ids } from "@/lib/anthropic";
+import { BRAIN, brainIds } from "@/lib/brain";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export const GET = safe(async function getHandler() {
   if (MOCK) return Response.json({ sessions: [] });
-  const page = await anthropic.beta.sessions.list({
-    memory_store_id: ids.memoryStoreId,
-    order: "desc",
-    limit: 25,
-  });
+  const page = await anthropic.beta.sessions.list(
+    BRAIN
+      ? { agent_id: brainIds().agentId, order: "desc", limit: 25 }
+      : { memory_store_id: ids.memoryStoreId, order: "desc", limit: 25 },
+  );
   const sessions = page.data.map((s) => ({
     id: s.id,
     title: s.title,

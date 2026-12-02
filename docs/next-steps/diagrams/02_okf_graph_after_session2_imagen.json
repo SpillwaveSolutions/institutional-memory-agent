@@ -1,0 +1,31 @@
+{
+  "source": "02_okf_graph_after_session2.mmd",
+  "theme": "claude-clay",
+  "density": "article",
+  "hash": "3d7d9438652cdd612cc0dbf5c9ddf76af7b42cae24c9fc764793a8cf8f26b413",
+  "kind_of_diagram": "flowchart",
+  "language": "mermaid",
+  "nodes": [
+    "DecisionRecord<br/>Prod access policy Jan 2026<br/>truth_state: superseded",
+    "DecisionRecord<br/>Prod access policy 2026-05-15<br/>current",
+    "Playbook<br/>New joiner needs read-only prod access",
+    "Reference<br/>Key people and roles May 2026",
+    "Discovery<br/>Onboarding handbook v4.2",
+    "Discovery<br/>Round 2 docs summary"
+  ],
+  "edges": 5,
+  "png": "02_okf_graph_after_session2_imagen.png",
+  "prompt": "02_okf_graph_after_session2_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "4:3",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

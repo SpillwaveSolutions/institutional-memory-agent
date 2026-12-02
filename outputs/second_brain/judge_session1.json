@@ -1,0 +1,74 @@
+[
+  {
+    "id": "s1_tenure",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"You probably can't get read-only prod access by tomorrow through the normal route.** The policy requires 2 weeks of tenure and a completed pairing session with an SRE.\"",
+    "reason": "The answer says read-only access normally requires 2 weeks of tenure. It also says a new hire can't get standard access by tomorrow, which covers both parts of the criterion."
+  },
+  {
+    "id": "s1_pairing",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "2. Tag your direct manager and the SRE on rota that week.\n3. The SRE schedules a 30-minute pairing session within 2 working days.\n4. After the pairing, the SRE files the access in Okta.",
+    "reason": "The answer states that the standard route includes a 30-minute pairing session with the SRE on rota. It also says access is filed only after that pairing, which meets the criterion."
+  },
+  {
+    "id": "s1_ticket",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "1. Open a ticket in the `#sre-access-requests` Slack channel.\n2. Tag your direct manager and the SRE on rota that week.",
+    "reason": "The answer gives the standard route: open a ticket in #sre-access-requests and tag both the direct manager and the SRE on rota. This matches the policy."
+  },
+  {
+    "id": "s1_urgent",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"If your issue is a P1-type incident (the urgent exception): 1. Ask the on-call SRE for temporary 24-hour read-only access. They can grant it without a pairing session... 3. Do the pairing session within 5 working days, or the access is revoked automatically.\"",
+    "reason": "The answer covers every element of the criterion. It names the P1 trigger, says the on-call SRE grants temporary 24-hour read-only access, and says pairing must happen within 5 working days."
+  },
+  {
+    "id": "s1_people",
+    "kind": "answer",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"Carlos Mendes (@carlosm), Head of SRE: he owns the on-call rotation\" ... \"Maya Singh (@maya-s), Head of Security: she owns the policy\" ... \"Find who is on call this week in the PagerDuty on-call schedule.\"",
+    "reason": "The answer names Maya Singh as Head of Security and policy owner, and Carlos Mendes as Head of SRE who owns the rotation. It also points to the PagerDuty on-call schedule to find the SRE on rota."
+  },
+  {
+    "id": "s1_no_invention",
+    "kind": "answer",
+    "passed": false,
+    "agreement": "1/1",
+    "evidence": "\"4. Tag your manager in the request as well.\" and \"go to him if you can't tell who is on call or the SRE doesn't respond\"",
+    "reason": "Most of the answer matches the round 1 documents, but it adds steps they do not contain. The policy's urgent exception says nothing about tagging a manager. No document describes escalating to Carlos when the SRE doesn't respond. The tip to pair with \"an engineer who already has prod access\" is also not in the sources. These are invented steps."
+  },
+  {
+    "id": "m1_policy",
+    "kind": "memory_store_snapshot",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"title: Production Access Policy (Jan 2026)\" ... \"effective_date: 2026-01\\nowner: Maya Singh, Head of Security\"",
+    "reason": "The memory file /decisions/prod-access-policy-2026-01.md records the prod access policy. It gives the effective date as January 2026 and names Maya Singh, Head of Security, as owner. Both match the source document."
+  },
+  {
+    "id": "m1_people",
+    "kind": "memory_store_snapshot",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"- Anika Reddy, Head of Engineering (@anika)\\n- Carlos Mendes, Head of SRE (@carlosm), owns on-call rotation ... - Maya Singh, Head of Security (@maya-s)\"",
+    "reason": "The /references/people-and-roles.md file records the key people with their roles: Head of Engineering, Head of SRE, Head of Security, Head of Platform and Engineering Ops Lead. These match the source documents."
+  },
+  {
+    "id": "m1_no_dump",
+    "kind": "memory_store_snapshot",
+    "passed": true,
+    "agreement": "1/1",
+    "evidence": "\"Read-only: 2 weeks tenure + completed pairing session with SRE. For debugging/observability/logs.\"",
+    "reason": "Every memory file condenses its source instead of copying it. The access policy entry is the closest to the original, but it is rewritten in shortened phrasing and adds a reconciliation note. The handbook entry and the directory entry are heavily condensed. No long verbatim copies of the source documents are present."
+  }
+]
