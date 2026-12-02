@@ -1,0 +1,44 @@
+{
+  "label": "session2",
+  "backend": "second_brain_pkc",
+  "tenant": "default",
+  "session_id": "sesn_01UvN4AJzBEsngWr2jUyr5RE",
+  "wall_seconds": 96.8,
+  "seconds_to_first_text": 96.7,
+  "host_tool_seconds": 0.41,
+  "input_tokens": 12,
+  "output_tokens": 4010,
+  "cache_read_input_tokens": 57455,
+  "active_seconds": 93.203,
+  "list_cost": {
+    "amount_minor_units": "7",
+    "currency": "USD"
+  },
+  "stop_reason": "end_turn",
+  "errors": [],
+  "brain_tool_calls": 10,
+  "memory_ops": [
+    "brain_overview",
+    "brain_read /decisions/prod-access-policy-2026-01.md",
+    "brain_read /discoveries/onboarding-handbook-v4-2.md",
+    "brain_read /playbooks/how-to-get-readonly-prod-access.md",
+    "brain_read /references/people-and-roles.md",
+    "brain_write created /decisions/prod-access-policy-2026-05.md",
+    "brain_supersede /decisions/prod-access-policy-2026-01.md -> /decisions/prod-access-policy-2026-05.md",
+    "brain_write updated /playbooks/how-to-get-readonly-prod-access.md",
+    "brain_write updated /references/people-and-roles.md",
+    "brain_write created /discoveries/round2-docs-summary.md"
+  ],
+  "memory_files": [
+    "/decisions/prod-access-policy-2026-01.md",
+    "/decisions/prod-access-policy-2026-05.md",
+    "/discoveries/onboarding-handbook-v4-2.md",
+    "/discoveries/round2-docs-summary.md",
+    "/playbooks/how-to-get-readonly-prod-access.md",
+    "/references/people-and-roles.md"
+  ],
+  "brain_commit": "7736781",
+  "validate_ok": true,
+  "validate_errors": [],
+  "doctor_issues": []
+}

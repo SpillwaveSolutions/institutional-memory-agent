@@ -1,0 +1,50 @@
+{
+  "validate": {
+    "bundle": "/Users/richardhightower/clients/spillwave/src/institutional-memory-second-brain/brains/default",
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "write-events/1796252976-3a58cd.md: recommended field missing `description`",
+      "write-events/1796252976-bfa536.md: recommended field missing `description`",
+      "write-events/1796252977-3d091e.md: recommended field missing `description`",
+      "write-events/1796252977-b813fe.md: recommended field missing `description`",
+      "write-events/1796253077-d4230c.md: recommended field missing `description`",
+      "write-events/1796253078-2bec7f.md: recommended field missing `description`",
+      "write-events/1796253079-5bcdeb.md: recommended field missing `description`",
+      "write-events/1796253079-9966b4.md: recommended field missing `description`"
+    ]
+  },
+  "doctor": {
+    "bundle": "/Users/richardhightower/clients/spillwave/src/institutional-memory-second-brain/brains/default",
+    "node_count": 14,
+    "edge_count": 14,
+    "issues": [],
+    "by_kind": {},
+    "by_severity": {},
+    "ok": true,
+    "toolchain": {
+      "python": "3.14.7",
+      "rg": {
+        "found": true,
+        "path": "/opt/homebrew/bin/rg",
+        "hints": [
+          "brew install ripgrep"
+        ]
+      },
+      "sqlite": {
+        "version": "3.53.4",
+        "fts5": true
+      }
+    },
+    "index": {
+      "path": "/Users/richardhightower/clients/spillwave/src/institutional-memory-second-brain/brains/default/.pkc/index.sqlite",
+      "present": true,
+      "fts5": true,
+      "enabled": true,
+      "schema_version": 2,
+      "nodes": 14,
+      "edges": 14,
+      "on_disk_schema": 2
+    }
+  }
+}

@@ -1,0 +1,28 @@
+=== SESSION 2 - AFTER MEMORY + NEW CONTEXT ===
+Question: I just joined the company and I need read-only prod access to debug an issue tomorrow. What do I do? Be specific about the steps and the people I need to talk to.
+
+--- ANSWER ---
+**What changed since last time:** the process is different now. Last time I told you that you needed 2 weeks of tenure, a 30-minute SRE pairing session, and a ticket in #sre-access-requests. A policy update effective 2026-05-15 replaces all of that. It is owned by Maya Singh (Head of Security) and Carlos Mendes (Head of SRE). They made the change because the pairing backlog had grown to 3 weeks, the company grew from 40 to 280 engineers, and the new model fits SOC2 audit controls. I've updated memory and marked the January policy as superseded.
+
+**Current steps for read-only prod access**
+1. **Check your tenure.** You need 3 working days, so you can request access from day 4. If you started less than 3 working days ago, you can't get prod access by tomorrow. Use staging, where you already have read-only access, or debug together with a teammate who already has prod access.
+2. **Take the course.** Complete "Prod Access Foundations" in the BTS Learning portal. It is self-paced, takes about 90 minutes, and ends with an assessment you must pass.
+3. **Request access.** Use the IAM platform link in the course completion email. Access is just-in-time: each request gives you a 4-hour window, and you re-request when it expires.
+4. **Your manager.** They are notified of each request. They only need to sign off on your initial certification, not on each request.
+5. You no longer need an SRE pairing session or a Slack ticket.
+
+**People to talk to**
+- **Your manager.** They sign off on your certification. Ask them to do that promptly.
+- **The on-call SRE for the week** (see the PagerDuty schedule). Contact them if the IAM request stalls, or if this is a P0/P1 incident.
+- **Carlos Mendes (Head of SRE)** and **Maya Singh (Head of Security)** own the policy. Go to them if you're unsure about an exception.
+
+**Unverified:** the new policy doesn't mention the old urgent exception, where the on-call SRE could grant 24h access without pairing. Pairing no longer exists, so I don't know whether that exception still applies. If this is a genuine P1, ask the on-call SRE or Carlos directly. Don't assume it applies.
+
+**Other updates from the May 2026 org changes**
+- Yuki Tanaka is now Head of Engineering.
+- Tom Bryce is now Head of Platform.
+- Priya Shah is now Engineering Ops Lead.
+- Anika Reddy is now Chief AI Officer.
+- Service owners changed for payment-service (now Maya Patel) and frontend (now Daniel Okonkwo).
+- Anil Krishnan joined the SRE team, and Diego Sanchez is back from leave.
+- The directory update has no named author. I accepted it because it is dated and consistent with the rest of what I know.

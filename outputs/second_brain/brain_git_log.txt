@@ -1,0 +1,73 @@
+
+== 7736781 session2: Session 2 - after memory + new context (session sesn_01UvN4AJzBEsngWr2jUyr5RE)
+
+ .pkc/index.sqlite                            | Bin 98304 -> 131072 bytes
+ decisions/index.md                           |   1 +
+ decisions/prod-access-policy-2026-01.md      |   8 ++++--
+ decisions/prod-access-policy-2026-05.md      |  34 ++++++++++++++++++++++++
+ discoveries/index.md                         |   1 +
+ discoveries/round2-docs-summary.md           |  21 +++++++++++++++
+ log.md                                       |  10 ++++++++
+ playbooks/how-to-get-readonly-prod-access.md |  30 ++++++++++++----------
+ references/index.md                          |   2 +-
+ references/people-and-roles.md               |  37 +++++++++++++++------------
+ write-events/1796253077-d4230c.md            |  18 +++++++++++++
+ write-events/1796253078-2bec7f.md            |  18 +++++++++++++
+ write-events/1796253079-5bcdeb.md            |  18 +++++++++++++
+ write-events/1796253079-9966b4.md            |  18 +++++++++++++
+ 14 files changed, 183 insertions(+), 33 deletions(-)
+
+== 0f19c4f session1: Session 1 - baseline (session sesn_01UJZ3rTFwMEhexomYj75Xpm)
+
+ .pkc/index.sqlite                            | Bin 0 -> 98304 bytes
+ decisions/index.md                           |   2 +-
+ decisions/prod-access-policy-2026-01.md      |  34 +++++++++++++++++++++++++++
+ discoveries/index.md                         |   2 +-
+ discoveries/onboarding-handbook-v4-2.md      |  18 ++++++++++++++
+ log.md                                       |   8 +++++++
+ playbooks/how-to-get-readonly-prod-access.md |  30 +++++++++++++++++++++++
+ playbooks/index.md                           |   2 +-
+ references/index.md                          |   2 +-
+ references/people-and-roles.md               |  27 +++++++++++++++++++++
+ write-events/1796252976-3a58cd.md            |  18 ++++++++++++++
+ write-events/1796252976-bfa536.md            |  18 ++++++++++++++
+ write-events/1796252977-3d091e.md            |  18 ++++++++++++++
+ write-events/1796252977-b813fe.md            |  18 ++++++++++++++
+ 14 files changed, 193 insertions(+), 4 deletions(-)
+
+== e5d82c5 init second brain for tenant default
+
+ acceptance/index.md     | 13 +++++++++++++
+ assumptions/index.md    | 13 +++++++++++++
+ branches/index.md       | 13 +++++++++++++
+ bugs/index.md           | 13 +++++++++++++
+ code/index.md           | 13 +++++++++++++
+ decisions/index.md      | 13 +++++++++++++
+ designs/index.md        | 13 +++++++++++++
+ discoveries/index.md    | 13 +++++++++++++
+ epics/index.md          | 13 +++++++++++++
+ experiments/index.md    | 13 +++++++++++++
+ features/index.md       | 13 +++++++++++++
+ index.md                | 49 +++++++++++++++++++++++++++++++++++++++++++++++++
+ journey-stages/index.md | 13 +++++++++++++
+ journeys/index.md       | 13 +++++++++++++
+ log.md                  |  5 +++++
+ meetings/index.md       | 13 +++++++++++++
+ packages/index.md       | 13 +++++++++++++
+ personas/index.md       | 13 +++++++++++++
+ playbooks/index.md      | 13 +++++++++++++
+ projects/index.md       | 13 +++++++++++++
+ questions/index.md      | 13 +++++++++++++
+ references/index.md     | 13 +++++++++++++
+ releases/index.md       | 13 +++++++++++++
+ requirements/index.md   | 13 +++++++++++++
+ risks/index.md          | 13 +++++++++++++
+ scenarios/index.md      | 13 +++++++++++++
+ specs/index.md          | 13 +++++++++++++
+ stories/index.md        | 13 +++++++++++++
+ subtasks/index.md       | 13 +++++++++++++
+ tasks/index.md          | 13 +++++++++++++
+ tickets/index.md        | 13 +++++++++++++
+ user-stories/index.md   | 13 +++++++++++++
+ write-events/index.md   | 13 +++++++++++++
+ 33 files changed, 457 insertions(+)

@@ -67,7 +67,8 @@ class SecondBrain:
         if not SAFE_SLUG.match(tenant):
             raise SystemExit(f"Bad tenant id {tenant!r}: use lowercase letters, digits and dashes.")
         self.tenant = tenant
-        self.root = BRAINS_ROOT / tenant
+        # Resolve symlinks (macOS /var -> /private/var) so _rel() matches _resolve().
+        self.root = (BRAINS_ROOT / tenant).resolve()
         self.author = author
         self.ops: list[str] = []
 
