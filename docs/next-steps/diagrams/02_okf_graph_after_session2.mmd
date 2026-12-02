@@ -1,0 +1,12 @@
+flowchart TB
+  OLD[DecisionRecord<br/>Prod access policy Jan 2026<br/>truth_state: superseded]
+  NEW[DecisionRecord<br/>Prod access policy 2026-05-15<br/>current]
+  FAQ[Playbook<br/>New joiner needs read-only prod access]
+  PPL[Reference<br/>Key people and roles May 2026]
+  HB[Discovery<br/>Onboarding handbook v4.2]
+  R2[Discovery<br/>Round 2 docs summary]
+  NEW -->|supersedes| OLD
+  FAQ -->|documents| NEW
+  FAQ -->|related_to| PPL
+  PPL -->|related_to| NEW
+  R2 -->|related_to| NEW
