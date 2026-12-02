@@ -92,13 +92,22 @@ export async function POST(req: Request) {
       }
       writer.write({ type: "data-status", data: { label: "Checking memory", at: Date.now() }, transient: true });
 
+      const resolved = new Set<string>();
+      const customTools = new Set<string>();
       try {
         for await (const event of events) {
-          // Auto-approve tool confirmations so the agent never stalls waiting on the UI.
+          // Auto-resolve anything the agent blocks on, so it never stalls waiting on the UI.
+          if (event.type === "agent.custom_tool_use") customTools.add(event.id);
           if (event.type === "session.status_idle" && event.stop_reason?.type === "requires_action") {
-            await anthropic.beta.sessions.events.send(sid, {
-              events: event.stop_reason.event_ids.map((id) => ({ type: "user.tool_confirmation" as const, result: "allow" as const, tool_use_id: id })),
-            });
+            for (const id of event.stop_reason.event_ids) {
+              if (resolved.has(id)) continue;
+              resolved.add(id);
+              const reply = customTools.has(id)
+                ? { type: "user.custom_tool_result" as const, custom_tool_use_id: id, is_error: true, content: [{ type: "text" as const, text: "Custom tools are not available in this UI." }] }
+                : { type: "user.tool_confirmation" as const, result: "allow" as const, tool_use_id: id };
+              // A stale or already-resolved id is rejected; that is safe to ignore.
+              await anthropic.beta.sessions.events.send(sid, { events: [reply] }).catch((e) => console.warn("resolve", id, e?.message));
+            }
             continue;
           }
           const result = mapper.handle(event);
