@@ -1,0 +1,13 @@
+{
+  "name": "loop02_context_pack",
+  "change": "Tools: replace overview + one-at-a-time reads with brain_context (all current concepts in one call, superseded listed as history)",
+  "why": "Known latency weakness: one host round trip per read; baseline averaged 3.3 tool calls per question",
+  "system_prompt": "eval/retrieval/prompts/loop01_precision_rules.txt",
+  "tools": [
+    "brain_context",
+    "brain_search",
+    "brain_read"
+  ],
+  "preload": "none",
+  "user_template": "No documents are mounted this session. Answer from your memory.\n1. Check your second brain first.\n2. Answer the question.\n\nQUESTION: {q}"
+}

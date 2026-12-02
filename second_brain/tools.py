@@ -133,6 +133,41 @@ TOOL_SPECS: list[dict[str, Any]] = [
 ]
 
 
+# ── Retrieval variants (opt-in; see eval/retrieval/ and docs/retrieval-evals.md) ──
+
+EXTRA_TOOL_SPECS: dict[str, dict[str, Any]] = {
+    "brain_read_many": {
+        "type": "custom",
+        "name": "brain_read_many",
+        "description": "Read several concepts (frontmatter and body) in ONE call. Prefer this over repeated brain_read.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"paths": {"type": "array", "items": {"type": "string"}, "description": "Concept paths."}},
+            "required": ["paths"],
+            "additionalProperties": False,
+        },
+    },
+    "brain_context": {
+        "type": "custom",
+        "name": "brain_context",
+        "description": (
+            "Return a context pack in ONE call: every CURRENT concept in full (frontmatter and body), plus a one-line "
+            "list of superseded concepts (history only, never present them as current). Use this instead of "
+            "brain_overview + brain_read when answering a question."
+        ),
+        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+}
+
+
+def tool_specs(names: list[str] | None = None) -> list[dict[str, Any]]:
+    """Pick tools by name from TOOL_SPECS + EXTRA_TOOL_SPECS (default: the six core tools)."""
+    if names is None:
+        return TOOL_SPECS
+    by_name = {t["name"]: t for t in TOOL_SPECS} | EXTRA_TOOL_SPECS
+    return [by_name[n] for n in names]
+
+
 def run_tool(brain: SecondBrain, name: str, args: dict[str, Any]) -> tuple[str, bool]:
     """Run one tool call. Returns (text result, is_error)."""
     try:
@@ -145,6 +180,18 @@ def run_tool(brain: SecondBrain, name: str, args: dict[str, Any]) -> tuple[str, 
         elif name == "brain_read":
             brain.ops.append(f"brain_read {args.get('path')}")
             return brain.read(args["path"]), False
+        elif name == "brain_read_many":
+            brain.ops.append(f"brain_read_many {len(args.get('paths', []))}")
+            parts = []
+            for path in args["paths"]:
+                try:
+                    parts.append(f"===== {path} =====\n{brain.read(path)}")
+                except BrainError as e:
+                    parts.append(f"===== {path} =====\nRefused: {e}")
+            return "\n\n".join(parts), False
+        elif name == "brain_context":
+            brain.ops.append("brain_context")
+            return brain.context_pack(), False
         elif name == "brain_write":
             out = brain.write(**args)
         elif name == "brain_supersede":

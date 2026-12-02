@@ -2,14 +2,14 @@
   "label": "session2",
   "backend": "second_brain_pkc",
   "tenant": "default",
-  "session_id": "sesn_01UvN4AJzBEsngWr2jUyr5RE",
-  "wall_seconds": 96.8,
-  "seconds_to_first_text": 96.7,
-  "host_tool_seconds": 0.41,
+  "session_id": "sesn_01JBGAQb4VXojbhVCoSYseVJ",
+  "wall_seconds": 87.7,
+  "seconds_to_first_text": 87.6,
+  "host_tool_seconds": 0.02,
   "input_tokens": 12,
-  "output_tokens": 4010,
-  "cache_read_input_tokens": 57455,
-  "active_seconds": 93.203,
+  "output_tokens": 4175,
+  "cache_read_input_tokens": 57816,
+  "active_seconds": 85.294,
   "list_cost": {
     "amount_minor_units": "7",
     "currency": "USD"
@@ -19,25 +19,24 @@
   "brain_tool_calls": 10,
   "memory_ops": [
     "brain_overview",
-    "brain_read /decisions/prod-access-policy-2026-01.md",
+    "brain_read /decisions/prod-access-policy.md",
     "brain_read /discoveries/onboarding-handbook-v4-2.md",
-    "brain_read /playbooks/how-to-get-readonly-prod-access.md",
-    "brain_read /references/people-and-roles.md",
+    "brain_read /playbooks/faq-new-joiner-read-only-prod-access.md",
+    "brain_read /references/engineering-people-directory.md",
     "brain_write created /decisions/prod-access-policy-2026-05.md",
-    "brain_supersede /decisions/prod-access-policy-2026-01.md -> /decisions/prod-access-policy-2026-05.md",
-    "brain_write updated /playbooks/how-to-get-readonly-prod-access.md",
-    "brain_write updated /references/people-and-roles.md",
-    "brain_write created /discoveries/round2-docs-summary.md"
+    "brain_supersede /decisions/prod-access-policy.md -> /decisions/prod-access-policy-2026-05.md",
+    "brain_write updated /playbooks/faq-new-joiner-read-only-prod-access.md",
+    "brain_write updated /references/engineering-people-directory.md",
+    "brain_write updated /discoveries/onboarding-handbook-v4-2.md"
   ],
   "memory_files": [
-    "/decisions/prod-access-policy-2026-01.md",
     "/decisions/prod-access-policy-2026-05.md",
+    "/decisions/prod-access-policy.md",
     "/discoveries/onboarding-handbook-v4-2.md",
-    "/discoveries/round2-docs-summary.md",
-    "/playbooks/how-to-get-readonly-prod-access.md",
-    "/references/people-and-roles.md"
+    "/playbooks/faq-new-joiner-read-only-prod-access.md",
+    "/references/engineering-people-directory.md"
   ],
-  "brain_commit": "7736781",
+  "brain_commit": "ae900d7",
   "validate_ok": true,
   "validate_errors": [],
   "doctor_issues": []

@@ -2,33 +2,29 @@
 Question: I just joined the company and I need read-only prod access to debug an issue tomorrow. What do I do? Be specific about the steps and the people I need to talk to.
 
 --- ANSWER ---
-My second brain was empty at the start, so this answer comes only from the three documents in `/workspace/docs/round1/`. They are the Production Access Policy (effective January 2026, owned by Maya Singh), Onboarding Handbook v4.2 and the Team Directory.
+My second brain was empty, so this answer comes only from the three documents in `/workspace/docs/round1/`. They are the access policy, the onboarding handbook v4.2 and the team directory.
 
-**You probably can't get read-only prod access by tomorrow through the normal route.** The policy requires 2 weeks of tenure and a completed pairing session with an SRE. New joiners don't get prod access on day 1. Only the urgent exception below could change that.
+**Tomorrow is probably too soon under the standard route.** Read-only prod access normally needs 2 weeks of tenure and a completed 30-minute pairing session with an SRE. You also don't get prod access on day 1. The one route that could work tomorrow is the urgent exception. The policy describes it as for debugging a P1 incident. The on-call SRE can then grant temporary 24-hour read-only access with no pairing first. The docs don't say whether you qualify with under 2 weeks of tenure, so that is the on-call SRE's call.
 
-**If your issue is a P1-type incident (the urgent exception):**
-1. Ask the on-call SRE for temporary 24-hour read-only access. They can grant it without a pairing session.
-2. Find who is on call this week in the PagerDuty on-call schedule.
-3. Do the pairing session within 5 working days, or the access is revoked automatically.
-4. Tag your manager in the request as well.
+**What to do today**
+1. **Find this week's on-call SRE.** Check the on-call schedule in PagerDuty. The SRE on rota changes weekly, and the docs don't say who it is this week. That person handles ad-hoc access requests and pairs with new hires.
+2. **Open a ticket in `#sre-access-requests`.** Say what you're debugging, why it's urgent and whether it's a P1. Tag your direct manager and the on-call SRE, then message the SRE directly too.
+3. **Ask the on-call SRE for the urgent 24-hour temporary access.**
+   - You must complete the pairing session within 5 working days, or the access is revoked automatically.
+   - If they grant it, they provision it through Okta. Standard provisioning takes about 4 hours.
+4. **If they decline, book the standard pairing.** The on-call SRE schedules it within 2 working days, then files your access in Okta. Provisioning takes about 4 hours.
+5. **In the meantime, use what you have.** You should already have read-only access to staging. You can also ask your buddy or a teammate who has prod access to debug alongside you.
 
-**If it isn't a P1, or once you pass 2 weeks (the standard route):**
-1. Open a ticket in the `#sre-access-requests` Slack channel.
-2. Tag your direct manager and the SRE on rota that week.
-3. The SRE schedules a 30-minute pairing session within 2 working days.
-4. After the pairing, the SRE files the access in Okta. It usually comes through within about 4 hours.
+**People to talk to**
+- **Your direct manager:** tag them on the ticket.
+- **The on-call SRE this week:** the SRE team is Liu Wei, Sarah Hofmann and Rachel Wong. Diego Sanchez is on parental leave through July 2026, so don't ask him.
+- **Carlos Mendes (Head of SRE, @carlosm):** he owns the on-call rotation, so go to him if you can't reach the on-call SRE or need an escalation.
+- **Maya Singh (Head of Security, @maya-s):** she owns the access policy. Go to her only for policy questions.
 
-**Who to talk to:**
-- **Your manager:** you tag them on the ticket.
-- **The on-call SRE for the week:** they handle ad-hoc access requests and pairing for new hires. The SREs are Liu Wei, Sarah Hofmann and Rachel Wong. Don't tag Diego Sanchez, who is on parental leave through July 2026.
-- **Carlos Mendes (@carlosm), Head of SRE:** he owns the on-call rotation, so go to him if you can't tell who is on call or the SRE doesn't respond.
-- **Maya Singh (@maya-s), Head of Security:** she owns the policy. Only go to her if you need a policy question settled.
+Read-write access is a separate level. It needs 6 weeks of tenure, read-only access first, and sign-off from your tech lead and an SRE.
 
-**For tomorrow's debugging:**
-- Use the staging read-only access you got on day 1.
-- Pair with your buddy or an engineer who already has prod access.
-- Ask the owning team's tech lead for help, for example Yuki Tanaka for auth, signing and tenant-config, or Tom Bryce for payment-service.
+**Small inconsistencies between the documents**
+- The handbook says access is granted within "4 working hours" through an "IAM tool". The policy says about 4 hours through Okta. This doesn't change the steps.
+- The handbook leaves out the urgent exception entirely.
 
-The handbook words a few details slightly differently from the policy. It says "IAM tool" instead of Okta, "4 working hours" instead of about 4 hours, and read-write needs only SRE sign-off. I followed the policy because it is the authoritative source.
-
-I saved the policy, the key people and roles, a summary of the handbook, and a FAQ for this question to memory.
+I saved the policy, the people directory, a summary of the handbook, and this answer as an FAQ for new joiners.

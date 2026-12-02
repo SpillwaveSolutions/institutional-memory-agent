@@ -2,14 +2,14 @@
   "label": "session1",
   "backend": "second_brain_pkc",
   "tenant": "default",
-  "session_id": "sesn_01UJZ3rTFwMEhexomYj75Xpm",
-  "wall_seconds": 31.4,
-  "seconds_to_first_text": 31.3,
+  "session_id": "sesn_01Tw4r55fBWLwKEwvPjCtf1P",
+  "wall_seconds": 90.2,
+  "seconds_to_first_text": 90.1,
   "host_tool_seconds": 0.01,
   "input_tokens": 12,
-  "output_tokens": 3202,
-  "cache_read_input_tokens": 43667,
-  "active_seconds": 29.158,
+  "output_tokens": 3477,
+  "cache_read_input_tokens": 43655,
+  "active_seconds": 88.75,
   "list_cost": {
     "amount_minor_units": "8",
     "currency": "USD"
@@ -19,18 +19,18 @@
   "brain_tool_calls": 5,
   "memory_ops": [
     "brain_overview",
-    "brain_write created /decisions/prod-access-policy-2026-01.md",
-    "brain_write created /references/people-and-roles.md",
+    "brain_write created /decisions/prod-access-policy.md",
+    "brain_write created /references/engineering-people-directory.md",
     "brain_write created /discoveries/onboarding-handbook-v4-2.md",
-    "brain_write created /playbooks/how-to-get-readonly-prod-access.md"
+    "brain_write created /playbooks/faq-new-joiner-read-only-prod-access.md"
   ],
   "memory_files": [
-    "/decisions/prod-access-policy-2026-01.md",
+    "/decisions/prod-access-policy.md",
     "/discoveries/onboarding-handbook-v4-2.md",
-    "/playbooks/how-to-get-readonly-prod-access.md",
-    "/references/people-and-roles.md"
+    "/playbooks/faq-new-joiner-read-only-prod-access.md",
+    "/references/engineering-people-directory.md"
   ],
-  "brain_commit": "0f19c4f",
+  "brain_commit": "0e6b520",
   "validate_ok": true,
   "validate_errors": [],
   "doctor_issues": []

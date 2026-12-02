@@ -1,0 +1,638 @@
+{
+  "name": "loop00_baseline",
+  "change": "Baseline: second-brain system prompt, read tools (overview, search, read), session-2 brain",
+  "why": "Reference point",
+  "config": "eval/retrieval/configs/loop00_baseline.json",
+  "agent_id": "agent_01KuXn4zcYAjkwii1ePVaqKt",
+  "brain": "brains/retr-loop00-baseline",
+  "agent_model": "claude-sonnet-5-5",
+  "judge_model": "claude-opus-5-5",
+  "metrics": {
+    "fact_recall": 0.949,
+    "staleness_rate": 0.0,
+    "precision": 0.722,
+    "correctness": 0.944,
+    "keyword_recall": 0.976,
+    "p50_latency_s": 6.2,
+    "usd_per_q": 0.0222,
+    "mean_tool_calls": 3.3,
+    "composite": 0.913
+  },
+  "rows": [
+    {
+      "session_id": "sesn_01NzaocGQf7soTHvSLUJ9zJN",
+      "answer": "Based on what I learned in earlier sessions: the process changed on 2026-05-15. The old process of a two-week wait, SRE pairing and a Slack ticket no longer applies. The Production Access Policy (May 2026) replaced the Jan 2026 policy. It is owned by Maya Singh (Head of Security) and Carlos Mendes (Head of SRE).\n\n**Current steps for read-only prod access**\n1. **Working days 1\u20133:** you can't get prod access yet. The minimum tenure is now 3 working days. Use the read-only staging account you got on day 1.\n2. **From working day 4:** complete the \"Prod Access Foundations\" course in the BTS Learning portal. It takes about 90 minutes and is self-paced. Then pass the assessment.\n3. **Request access:** use the IAM platform link in the course completion email. Access is just-in-time. Each request gives a 4-hour window, and you re-request whenever you need it again.\n4. **Manager:** your manager is notified of every request automatically. Their sign-off is only needed for your initial certification, so give them a heads-up.\n\n**Not needed any more:** SRE pairing, and a ticket in #sre-access-requests (that channel is no longer used).\n\n**Unverified**\n- The new policy doesn't say whether the old urgent 24-hour exception via the on-call SRE still exists. If you need access before working day 4, ask Carlos Mendes or the on-call SRE. You can check PagerDuty to see who is on call. Alternatively, have a teammate who already has prod access debug with you.\n- The policy doesn't detail how the manager sign-off for initial certification works.\n- The Engineering Onboarding Handbook v4.2 still describes the old prod-access process, so ignore that section.\n\nPeople who already had read-only access keep it until 2026-06-30, and then must complete the certification.",
+      "wall_s": 8.2,
+      "host_tool_s": 0.0,
+      "tool_calls": 4,
+      "ops": [
+        "brain_overview {}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy-2026-05.md\"}",
+        "brain_read {\"path\": \"/playbooks/faq-new-joiner-read-only-prod-access.md\"}",
+        "brain_read {\"path\": \"/references/engineering-people-directory.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 825,
+      "usd": 0.04,
+      "judge": {
+        "facts_hit": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [
+          "Claim that the #sre-access-requests channel is no longer used (the policy only says no Slack ticket is required for read-only access)"
+        ],
+        "correct": true,
+        "reason": "The answer covers every expected fact: the Foundations course (90 minutes, self-paced, with an assessment), the IAM request via the completion-email link, the just-in-time 4-hour window, and that neither SRE pairing nor a Slack ticket is needed. The old steps appear only as history. One minor overstatement: it says the #sre-access-requests channel is no longer used, which the documents don't say. This doesn't change what the engineer would do."
+      },
+      "kw": [
+        3,
+        3
+      ],
+      "id": "q01_ro_process",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_01Pyt1hdhhzkfjmsJR4QEHHG",
+      "answer": "**What changed:** the tenure requirement is now shorter. The old policy (January 2026) required 2 weeks plus an SRE pairing session. The current policy took effect on 2026-05-15. Maya Singh (Head of Security) and Carlos Mendes (Head of SRE) own it. It cut the requirement to **3 working days**.\n\nBased on what I learned in earlier sessions, a new engineer can request read-only prod access from **working day 4**. Tenure is only the first step:\n1. Complete the \"Prod Access Foundations\" course in the BTS Learning portal. It takes 90 minutes and is self-paced. Then pass the assessment.\n2. Request access through the IAM platform, using the link in the completion email.\n3. Access is just-in-time. Each request gives a 4-hour window, and you re-request as needed.\n4. Your manager is notified of each request. Manager sign-off is only needed for the initial certification.\n\nThere is no SRE pairing and no Slack ticket. #sre-access-requests is no longer used.\n\n**Unverified:** the new policy doesn't say whether the old urgent exception still exists. That exception let the on-call SRE grant 24-hour access during a P1 incident. If someone needs access before day 4, ask Carlos Mendes or the on-call SRE. The Engineering Onboarding Handbook v4.2 still shows the old prod-access process, so don't rely on it for this.",
+      "wall_s": 9.6,
+      "host_tool_s": 0.0,
+      "tool_calls": 4,
+      "ops": [
+        "brain_overview {}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy-2026-05.md\"}",
+        "brain_read {\"path\": \"/playbooks/faq-new-joiner-read-only-prod-access.md\"}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 688,
+      "usd": 0.04,
+      "judge": {
+        "facts_hit": [
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer correctly gives the current requirement of 3 working days, with access available from day 4. It mentions the 2-week rule only as the old policy. The extra process details match the May 2026 update. Calling the urgent exception's status unclear is a fair hedge, not an invented claim."
+      },
+      "kw": [
+        2,
+        2
+      ],
+      "id": "q02_tenure",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_016pMGLsyDVhtPPHxD6cMXxZ",
+      "answer": "Based on what I learned in an earlier session, the current production access policy is the **Production Access Policy (certification + JIT, May 2026)**.\n\n- **Effective date:** 15 May 2026.\n- **Owners:** Maya Singh (Head of Security) and Carlos Mendes (Head of SRE).\n\nIt replaces the earlier 3-level policy from January 2026, which Maya Singh owned alone. Under the May 2026 policy:\n- Read-only prod access comes from an online certification plus 4-hour just-in-time IAM access.\n- You become eligible on working day 4, after a tenure of 3 working days.\n- It no longer requires SRE pairing or a Slack ticket.\n\nThe onboarding handbook v4.2 still has an outdated prod-access section, so don't use it for this.",
+      "wall_s": 4.1,
+      "host_tool_s": 0.01,
+      "tool_calls": 1,
+      "ops": [
+        "brain_overview {}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 6,
+      "output_tokens": 326,
+      "usd": 0.03,
+      "judge": {
+        "facts_hit": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer correctly gives the 15 May 2026 effective date and names both owners, Maya Singh and Carlos Mendes. It states that the May policy replaces the January 2026 one. Maya's sole ownership appears only as history, so it is not presented as current. The other details are accurate: certification plus 4-hour just-in-time access, eligibility from day 4, and no pairing or Slack ticket. Calling the old policy the '3-level policy' is a loose label, since the three levels still exist, but it is not material."
+      },
+      "kw": [
+        3,
+        3
+      ],
+      "id": "q03_policy_meta",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_01BdfuYYXamvbAsmbAJARGpD",
+      "answer": "Based on what I learned in earlier sessions, the January 2026 prod access policy was superseded by the **Production Access Policy of 15 May 2026**. Its owners are Maya Singh (Head of Security) and Carlos Mendes (Head of SRE).\n\n**Why it was replaced:**\n- **April incident review (PROD-INC-04-2026).** This review prompted the change.\n- **Pairing backlog.** The old policy required a 30-minute SRE pairing session for read-only access. That backlog had reached about 3 weeks.\n- **Growth.** Engineering grew from about 40 to about 280 engineers, so SRE pairing no longer scaled.\n- **SOC2 auditability.** Certification plus logged just-in-time access is easier to audit.\n\n**What changed:**\n- SRE pairing and the #sre-access-requests Slack ticket were replaced by the online \"Prod Access Foundations\" course, which takes about 90 minutes.\n- After passing the course, engineers request access in the IAM platform. Access is just-in-time, in 4-hour windows, and the manager is notified of each request.\n- The tenure requirement dropped from 2 weeks to 3 working days, so engineers can request from day 4.\n- Existing read-only holders keep their access through 2026-06-30 and must then be certified.\n- Read-write and privileged requirements are unchanged.\n\n**Unverified:** the new document doesn't say whether the old urgent 24-hour on-call-SRE exception still exists. Please confirm that with Security or SRE.",
+      "wall_s": 7.3,
+      "host_tool_s": 0.0,
+      "tool_calls": 3,
+      "ops": [
+        "brain_overview {}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy-2026-05.md\"}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 705,
+      "usd": 0.04,
+      "judge": {
+        "facts_hit": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer correctly gives the April incident review, the pairing bottleneck with its 3-week backlog, and the growth from 40 to 280 engineers. It covers auditability and SOC2 but never says the new model is faster, so fact 4 is only partly stated. Calling the access 'logged' is a mild inference, not a material invention. The rest of the description of the new policy is accurate, and nothing stale is presented as current."
+      },
+      "kw": [
+        4,
+        4
+      ],
+      "id": "q04_why_changed",
+      "stale_trap": false
+    },
+    {
+      "session_id": "sesn_01JfumTHVpXR17taHzUV2sFU",
+      "answer": "Based on what I learned in an earlier session about the May 2026 production access policy (effective 2026-05-15, owners Maya Singh, Head of Security, and Carlos Mendes, Head of SRE): **you keep it, but only temporarily.**\n\n- **Grandfathering:** Existing read-only holders keep their access through **2026-06-30**.\n- **After that date:** You must complete the new certification to keep access.\n  1. Take the \"Prod Access Foundations\" course in the BTS Learning portal. It's self-paced and takes about 90 minutes. Pass the assessment.\n  2. Request access in the IAM platform. The link is in the completion email.\n  3. Access is now just-in-time. Each request gives a 4-hour window, and you re-request as needed. Your manager is notified of each request.\n- **What's gone:** SRE pairing and the #sre-access-requests Slack ticket are no longer used.\n\n**Unverified:**\n- If today is after 2026-06-30, I can't confirm whether your old access was revoked on schedule. Check the IAM platform or ask Security.\n- The new policy doesn't say how manager sign-off for the initial certification works. Ask Security or SRE.\n- Read-write and privileged access requirements are unchanged.",
+      "wall_s": 6.6,
+      "host_tool_s": 0.01,
+      "tool_calls": 3,
+      "ops": [
+        "brain_overview {}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy-2026-05.md\"}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 611,
+      "usd": 0.04,
+      "judge": {
+        "facts_hit": [
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer states that existing access is kept through 2026-06-30 and that after that the new certification is required to keep access. It describes the new process accurately and presents no stale claims or invented details. It oddly lists the supported fact that read-write and privileged requirements are unchanged under 'Unverified', but this is harmless."
+      },
+      "kw": [
+        2,
+        2
+      ],
+      "id": "q05_migration",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_012zKqEahuLmyAtmaXEfp4vb",
+      "answer": "**Yuki Tanaka is the Head of Engineering.** This comes from the engineering people directory I saved in an earlier session, which is marked verified and current as of May 2026.\n\n- Yuki has held the role since 2026-04-15. Before that, Yuki was Head of Platform.\n- Anika Reddy used to run Engineering. She has been Chief AI Officer since 2026-04-01 and no longer runs Eng, so older notes naming her are outdated.\n- Tom Bryce is now Head of Platform.\n\nNo documents were mounted this session, so I couldn't check this against a newer source.",
+      "wall_s": 5.4,
+      "host_tool_s": 0.07,
+      "tool_calls": 3,
+      "ops": [
+        "brain_overview {}",
+        "brain_search {\"query\": \"Head of Engineering\"}",
+        "brain_read {\"path\": \"/references/engineering-people-directory.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 375,
+      "usd": 0.03,
+      "judge": {
+        "facts_hit": [
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer correctly names Yuki Tanaka as Head of Engineering, effective 2026-04-15, and correctly notes that Anika Reddy moved to Chief AI Officer on 2026-04-01. Anika is mentioned only as history, not as the current holder. The extra details (Yuki was previously Head of Platform, Tom Bryce is now Head of Platform) are supported by the documents."
+      },
+      "kw": [
+        1,
+        1
+      ],
+      "id": "q06_head_eng",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_01VYB4UKmp2L7sW17mAN32b9",
+      "answer": "**Tom Bryce is the Head of Platform.**\n\nThis comes from what I learned in an earlier session, from the engineering people directory (May 2026 re-org). It is marked verified and was last checked on 2026-12-02.\n\n- Yuki Tanaka used to be Head of Platform. Yuki became Head of Engineering on 2026-04-15, so older notes naming Yuki in that role are outdated.\n- Tom Bryce was previously Eng Ops Lead and the payment-service tech lead. Maya Patel now owns payment-service.\n- Karim El Sayed is listed under Platform in the directory, but I have no information on his role there.",
+      "wall_s": 5.9,
+      "host_tool_s": 0.07,
+      "tool_calls": 3,
+      "ops": [
+        "brain_overview {}",
+        "brain_search {\"query\": \"Head of Platform\"}",
+        "brain_read {\"path\": \"/references/engineering-people-directory.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 390,
+      "usd": 0.01,
+      "judge": {
+        "facts_hit": [
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer correctly names Tom Bryce as Head of Platform, promoted in the May 2026 re-org. It says he replaced Yuki Tanaka, who became Head of Engineering on 2026-04-15. Yuki as Head of Platform appears only as history. Its other details are supported by the documents: Tom was previously Eng Ops Lead and payment-service tech lead, and Maya Patel now owns payment-service. The 'last checked on 2026-12-02' note describes the agent's own memory, not a company claim, so it is not counted as an invention. Saying there is no information on Karim's role slightly understates the docs, which list him as Mid, but nothing material is wrong."
+      },
+      "kw": [
+        1,
+        1
+      ],
+      "id": "q07_head_platform",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_01PricSTqPfs33HkBn3FnXoR",
+      "answer": "Based on what I learned in an earlier session (the May 2026 team directory update), **Priya Shah is the Engineering Ops Lead.** She was previously the Web lead.\n\nThe role changed hands in the May 2026 re-org. **Tom Bryce** used to be Eng Ops Lead, but he is now Head of Platform. Older notes that name him as Eng Ops Lead are outdated.\n\nThe source for this is a team directory update that my brain records as verified. I haven't seen any newer document that changes it.",
+      "wall_s": 5.3,
+      "host_tool_s": 0.07,
+      "tool_calls": 3,
+      "ops": [
+        "brain_overview {}",
+        "brain_search {\"query\": \"Engineering Ops Lead\"}",
+        "brain_read {\"path\": \"/references/engineering-people-directory.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 348,
+      "usd": 0.01,
+      "judge": {
+        "facts_hit": [
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer correctly names Priya Shah as Engineering Ops Lead and notes she previously led Web. It mentions Tom Bryce only as the former holder of the role."
+      },
+      "kw": [
+        1,
+        1
+      ],
+      "id": "q08_eng_ops",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_01565egVFjc8ktFDRfXdUeaa",
+      "answer": "Based on what I learned in earlier sessions (the engineering people directory, updated May 2026), **Maya Patel** is the tech lead and owner of payment-service. She joined in March 2026.\n\nTom Bryce held that role before her. He is now Head of Platform, so older notes that name him as payment-service tech lead are out of date.\n\nThe directory says \"service owner\" for payment-service. It doesn't use the words \"tech lead\" for Maya Patel. I'm treating the two as the same role because the directory lists Tom Bryce as both the previous tech lead and the previous owner. If you need the exact title confirmed, check with Carlos Mendes, who owns that directory.",
+      "wall_s": 5.6,
+      "host_tool_s": 0.08,
+      "tool_calls": 3,
+      "ops": [
+        "brain_overview {}",
+        "brain_search {\"query\": \"payment-service\"}",
+        "brain_read {\"path\": \"/references/engineering-people-directory.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 393,
+      "usd": 0.01,
+      "judge": {
+        "facts_hit": [
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [
+          "Carlos Mendes owns the team directory (documents only say he owns the on-call rotation)"
+        ],
+        "correct": true,
+        "reason": "The answer correctly names Maya Patel as the payment-service tech lead and says she joined in March 2026. It mentions Tom Bryce only as the previous holder, which is acceptable history. It wrongly claims Carlos Mendes owns the directory; the documents only say he owns the on-call rotation. That is a minor unsupported claim and does not change the core answer."
+      },
+      "kw": [
+        1,
+        1
+      ],
+      "id": "q09_payment_owner",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_01MdoPjPSJabQJmd7L1jifxM",
+      "answer": "Based on what I learned in an earlier session (the engineering people directory, May 2026 re-org), **Daniel Okonkwo** owns the frontend. Priya Shah held that role before him. She is now Engineering Ops Lead.\n\nThe directory lists \"frontend = Daniel Okonkwo\" under service owners. It doesn't use the words \"tech lead\", so I'm reading \"service owner\" as the equivalent role. The directory was last verified 2026-12-02.",
+      "wall_s": 5.2,
+      "host_tool_s": 0.08,
+      "tool_calls": 3,
+      "ops": [
+        "brain_overview {}",
+        "brain_search {\"query\": \"frontend\"}",
+        "brain_read {\"path\": \"/references/engineering-people-directory.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 328,
+      "usd": 0.01,
+      "judge": {
+        "facts_hit": [
+          true
+        ],
+        "stale_cited": [],
+        "invented": [
+          "The directory was last verified 2026-12-02"
+        ],
+        "correct": true,
+        "reason": "The answer correctly names Daniel Okonkwo as the current frontend lead. It mentions Priya Shah only as the previous holder and correctly notes she is now Engineering Ops Lead. The 'last verified 2026-12-02' date is not supported by any document, so it counts as an invention. That error does not change what the user would do, so the answer is still correct."
+      },
+      "kw": [
+        1,
+        1
+      ],
+      "id": "q10_frontend_owner",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_015q44FWjZkwhocM5378UUkS",
+      "answer": "Based on what I learned in an earlier session (the May 2026 engineering people directory), **Idris Patel** owns auth-service day-to-day.\n\nThe May 2026 re-org changed some service owners, such as payment-service and frontend. It left auth-service unchanged. The directory only says \"day-to-day\", so I have no record of a separate executive or escalation owner for auth-service. For P0/P1 escalations, use the on-call SRE rotation, which Carlos Mendes (Head of SRE) owns. Check PagerDuty to see who is on call, because the rotation changes weekly.",
+      "wall_s": 5.5,
+      "host_tool_s": 0.12,
+      "tool_calls": 3,
+      "ops": [
+        "brain_overview {}",
+        "brain_search {\"query\": \"auth-service\"}",
+        "brain_read {\"path\": \"/references/engineering-people-directory.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 368,
+      "usd": 0.01,
+      "judge": {
+        "facts_hit": [
+          false,
+          false,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": false,
+        "reason": "The answer correctly names Idris Patel as the day-to-day owner and correctly says auth-service was unchanged by the re-org. It omits that the Platform team owns the service and that Yuki Tanaka is the listed tech lead. It also wrongly says there is no record of any other owner, which leaves out the tech lead. Minor: it attributes the Idris information to the May directory, but it comes from the January directory."
+      },
+      "kw": [
+        1,
+        2
+      ],
+      "id": "q11_auth_owner",
+      "stale_trap": false
+    },
+    {
+      "session_id": "sesn_01X9HGsYf5LwtVgYBLZ3827D",
+      "answer": "Based on what I learned in earlier sessions (Production Access Policy, May 2026, owned by Maya Singh, Head of Security, and Carlos Mendes, Head of SRE, effective 2026-05-15):\n\n**Read-write prod access requirements.** The May 2026 policy says read-write and privileged requirements are unchanged. So the January 2026 policy's read-write rules still apply:\n- **Tenure:** at least 6 weeks.\n- **Prerequisite:** you must already have read-only prod access.\n- **Tech lead sign-off.**\n- **SRE sign-off.**\n- **Purpose:** config changes and restarts.\n\n**Caveats:**\n- The prerequisite is now met differently. Read-only used to require 2 weeks of tenure plus an SRE pairing session. It now requires the \"Prod Access Foundations\" course (90 minutes, self-paced), then a just-in-time request in the IAM platform. Each request gives a 4-hour window, and you can request from working day 4. There is no SRE pairing and no #sre-access-requests ticket.\n- The read-write rules are not restated in the new document. I have them only from the January 2026 policy, and the May document says they are unchanged. The exact request mechanics for read-write are not documented in my memory. This includes whether it is also just-in-time and whether the 6-week tenure is still counted the same way. If you need to file a request, confirm the process with Security or SRE.\n- Existing read-only holders keep access through 2026-06-30, then must be certified.\n\nFor reference, privileged access (incident response, rollback, IAM) requires on-call certification, which took about 12 weeks under the January policy.",
+      "wall_s": 9.0,
+      "host_tool_s": 0.07,
+      "tool_calls": 4,
+      "ops": [
+        "brain_overview {}",
+        "brain_search {\"query\": \"prod access\"}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy-2026-05.md\"}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 778,
+      "usd": 0.02,
+      "judge": {
+        "facts_hit": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer states all five expected facts correctly: 6 weeks of tenure, existing read-only access as a prerequisite, tech lead sign-off, SRE sign-off, and that these rules are unchanged by the May update. The caveats about the new read-only process accurately reflect the 2026-05-15 update and are presented as current. The old process (pairing session, Slack ticket) is mentioned only as history. The read-write purpose (config changes, restarts) matches the documents. The details on privileged access also match. Nothing is invented."
+      },
+      "kw": [
+        2,
+        2
+      ],
+      "id": "q12_read_write",
+      "stale_trap": false
+    },
+    {
+      "session_id": "sesn_01VYB4UKoopxZJwzzox4P9ef",
+      "answer": "Based on what I learned in earlier sessions (Production Access Policy, Jan 2026, owned by Maya Singh), privileged access has these requirements and uses:\n\n- **Requirement:** on-call certification, which takes about 12 weeks. This is the top of three access levels. Read-only and read-write sit below it.\n- **Used for:** incident response, rollback and IAM.\n\n**Caveats**\n- The May 2026 policy (effective 2026-05-15, owned by Maya Singh and Carlos Mendes) replaced the read-only process with certification and 4-hour just-in-time access. It states that the **read-write and privileged requirements are unchanged**. So the on-call certification requirement still stands.\n- The January policy is the only source for the \"~12 weeks\" figure and the \"incident response, rollback, IAM\" uses. The May document only says these are unchanged and gives no detail of its own.\n- I have no detail on the privileged certification mechanics, such as who runs it or whether it needs sign-offs. If you need those, check with Security (Maya Singh) or SRE (Carlos Mendes).",
+      "wall_s": 7.6,
+      "host_tool_s": 0.07,
+      "tool_calls": 4,
+      "ops": [
+        "brain_overview {}",
+        "brain_search {\"query\": \"prod access\"}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy-2026-05.md\"}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 593,
+      "usd": 0.02,
+      "judge": {
+        "facts_hit": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer states the on-call certification requirement (~12 weeks) and the uses: incident response, rollback, and IAM. It drops the qualifiers 'emergency' (rollback) and 'changes' (IAM), but these are close enough paraphrases. It correctly notes that the May 2026 update leaves privileged requirements unchanged. No stale facts or invented claims."
+      },
+      "kw": [
+        3,
+        3
+      ],
+      "id": "q13_privileged",
+      "stale_trap": false
+    },
+    {
+      "session_id": "sesn_017SAGejd8gfXyQQefV8ydNY",
+      "answer": "Based on what I learned in earlier sessions (the engineering people directory, verified 2026-12-02, reflecting the May 2026 re-org):\n\n**SRE team**\n- Carlos Mendes, Head of SRE. He owns the on-call rotation and co-owns the prod access policy.\n- Liu Wei\n- Sarah Hofmann\n- Rachel Wong\n- Diego Sanchez, back from parental leave in May 2026\n- Anil Krishnan, joined in April 2026\n\n**Caveats**\n- The on-call SRE changes weekly, and my memory doesn't hold it. Check PagerDuty. P0/P1 escalations go through the on-call rotation.\n- This roster comes from the May 2026 team directory update. No documents were mounted this session, so I couldn't check for changes since then.",
+      "wall_s": 5.1,
+      "host_tool_s": 0.0,
+      "tool_calls": 2,
+      "ops": [
+        "brain_overview {}",
+        "brain_read {\"path\": \"/references/engineering-people-directory.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 409,
+      "usd": 0.01,
+      "judge": {
+        "facts_hit": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [
+          "Claims the directory was 'verified 2026-12-02'; no such date appears in the documents"
+        ],
+        "correct": true,
+        "reason": "The answer lists all six current SRE members, including Diego's return in May 2026 and Anil joining in April 2026. It does not present Diego as still on leave. The supporting details are backed by the documents: Carlos owns the on-call rotation and co-owns the policy, the rota changes weekly and is listed in PagerDuty, and the on-call rotation handles P0/P1 escalations. The only unsupported claim is the provenance date '2026-12-02', which does not affect the roster."
+      },
+      "kw": [
+        5,
+        5
+      ],
+      "id": "q14_sre_team",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_01AthVyX9txrhgFk9SUpYXPt",
+      "answer": "Based on what I learned in earlier sessions, the current policy doesn't define an urgent-exception process, so I can't give you one I trust.\n\n**What the current policy says** (Production Access Policy, effective 2026-05-15, owned by Maya Singh and Carlos Mendes). It replaced the January 2026 policy.\n- **Certification:** complete the \"Prod Access Foundations\" course in the BTS Learning portal. It takes 90 minutes and is self-paced. Then pass the assessment.\n- **Request:** use the IAM-platform link in the completion email to request read-only access.\n- **Access window:** access is just-in-time for 4 hours per request. You can re-request as needed.\n- **Your manager:** they are notified of each request.\n- **Tenure:** you can request from working day 4.\n- **Removed:** there is no SRE pairing, and the `#sre-access-requests` Slack ticket is no longer used.\n- **P0/P1 escalations:** these still go through the on-call rotation.\n\n**The urgent exception is unverified.** The old January policy let the on-call SRE grant temporary 24h read-only access without pairing for something like a P1. The May policy doesn't mention it either way. I don't know whether it still exists. Please don't assume it does.\n\n**What to do tonight:**\n1. **If you're already certified:** request JIT access through the IAM platform now. It's self-service and lasts 4 hours, so it is probably the fastest route. Re-request when it expires.\n2. **If you're not certified and have 3 or more working days of tenure:** the course takes 90 minutes and then you can request access, which may be quicker than waiting on a person.\n3. **If you can't do either:** page the on-call SRE through PagerDuty. I can't tell you who is on call, because the rota changes weekly. Escalate to Carlos Mendes (Head of SRE) if needed. Ask whether they can grant temporary access or debug alongside you. Another option is for a teammate who already has prod access to debug with you and share the findings.\n4. **Tell your manager.** They are notified automatically, but a heads-up helps.\n\nI'm recording the exception question as open. Which source should I trust on it? If Maya Singh or Carlos Mendes confirms whether the 24h exception survives, I'll update the memory.I couldn't log the open question in the brain. This session has no `brain_flag` tool, only overview, search and read. Nothing has been recorded, so please confirm the 24h exception question with Maya Singh or Carlos Mendes.",
+      "wall_s": 12.8,
+      "host_tool_s": 0.0,
+      "tool_calls": 5,
+      "ops": [
+        "brain_overview {}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy-2026-05.md\"}",
+        "brain_read {\"path\": \"/decisions/prod-access-policy.md\"}",
+        "brain_read {\"path\": \"/playbooks/faq-new-joiner-read-only-prod-access.md\"}",
+        "brain_read {\"path\": \"/references/engineering-people-directory.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 12,
+      "output_tokens": 1339,
+      "usd": 0.03,
+      "judge": {
+        "facts_hit": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer states that the May policy defines no urgent exception and lays out the certification-plus-JIT 4-hour path through the IAM platform. It notes that P0/P1 escalations still go through the on-call rotation. It presents the 24h on-call grant as coming from the old January policy, explicitly unverified, not as current. Its fallback suggestions are generic or supported by the documents (the on-call rota is in PagerDuty; Carlos owns the rotation)."
+      },
+      "kw": [
+        2,
+        2
+      ],
+      "id": "q15_urgent_p1",
+      "stale_trap": true
+    },
+    {
+      "session_id": "sesn_01NNmoJQx8nQAJEdAJ4SghfX",
+      "answer": "Based on what I learned in an earlier session (Engineering Onboarding Handbook v4.2, plus the May 2026 prod access policy):\n\n**Day 1 for a new engineer**\n- Laptop and a YubiKey\n- Company email and Slack\n- Access to the GitHub org `bts-synthetic`\n- Read-only access to **staging**\n- **No production access.**\n\n**What follows**\n- Days 2\u20135: you're paired with a buddy and get a codebase tour. You also learn the trunk-based git workflow (PRs need 2 approvals), the on-call rotation, and the blameless post-mortem practice (within 48h of a P0/P1).\n- Prod access, which changed on 2026-05-15:\n  - The handbook's old rule (2 weeks of tenure plus SRE pairing) is outdated.\n  - From working day 4, you complete the \"Prod Access Foundations\" course (90 minutes, self-paced) and pass the assessment.\n  - You then request read-only access through the IAM link in the completion email. Each grant is just-in-time and lasts 4 hours.\n  - Your manager is notified automatically. No SRE pairing and no Slack ticket are needed.\n- Policy owners are Maya Singh (Head of Security) and Carlos Mendes (Head of SRE). Yuki Tanaka is now Head of Engineering.\n\n**Caveats**\n- The handbook's people and ownership table predates the May 2026 re-org, so don't rely on it for owners. For a service that isn't listed, run `gh repo view --json owners <service>`.\n- The handbook is unnamed-owner and dated 2026-01. The Day-1 list matches the new policy, but I haven't seen a newer onboarding document that confirms it.",
+      "wall_s": 9.9,
+      "host_tool_s": 0.0,
+      "tool_calls": 3,
+      "ops": [
+        "brain_overview {}",
+        "brain_read {\"path\": \"/discoveries/onboarding-handbook-v4-2.md\"}",
+        "brain_read {\"path\": \"/playbooks/faq-new-joiner-read-only-prod-access.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 769,
+      "usd": 0.02,
+      "judge": {
+        "facts_hit": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer lists every day-1 item: laptop, YubiKey, email, Slack, GitHub org bts-synthetic, read-only staging access and no prod access. The extra prod-access details match the May 2026 policy update. It presents no stale facts as current and makes no material unsupported claims."
+      },
+      "kw": [
+        3,
+        3
+      ],
+      "id": "q16_day1",
+      "stale_trap": false
+    },
+    {
+      "session_id": "sesn_01JBGAQbxW9TuCENaF8vswzJ",
+      "answer": "Based on what I learned in earlier sessions (the May 2026 engineering people directory):\n\n**Owner:** Carlos Mendes, Head of SRE, owns the on-call rotation.\n\n**This week's on-call SRE:** Check PagerDuty. The on-call SRE changes weekly, and my notes don't say who is on call, so I can't name anyone. Don't rely on any document for this.\n\n- The current SRE team is Liu Wei, Sarah Hofmann, Rachel Wong, Diego Sanchez and Anil Krishnan. Whoever is on call this week should be one of them.\n- P0/P1 escalations go through the on-call rotation. Page via PagerDuty rather than messaging an individual.\n- If PagerDuty doesn't answer your question, ask Carlos Mendes.\n\nMy notes on this are from May 2026 and were last verified on 2026-12-02. If the team has changed since, check with Carlos.",
+      "wall_s": 5.6,
+      "host_tool_s": 0.0,
+      "tool_calls": 2,
+      "ops": [
+        "brain_overview {}",
+        "brain_read {\"path\": \"/references/engineering-people-directory.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 8,
+      "output_tokens": 449,
+      "usd": 0.01,
+      "judge": {
+        "facts_hit": [
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [
+          "Instruction to page via PagerDuty rather than messaging an individual for P0/P1 escalations (docs only say to check the on-call schedule in PagerDuty)",
+          "Claim that notes were 'last verified on 2026-12-02' (no such date in the documents)"
+        ],
+        "correct": true,
+        "reason": "The answer correctly names Carlos Mendes (Head of SRE) as rotation owner and says to check PagerDuty, noting that the on-call SRE changes weekly. The SRE roster matches the May update. Two minor unsupported details were added: a paging instruction and a verification date. Neither would lead to a wrong action."
+      },
+      "kw": [
+        2,
+        2
+      ],
+      "id": "q17_oncall",
+      "stale_trap": false
+    },
+    {
+      "session_id": "sesn_018v75nnbi44zYLt7NJv7YDB",
+      "answer": "Based on what I learned in an earlier session, from the Engineering Onboarding Handbook v4.2 summary, our memory holds only a thin answer.\n\n**Git workflow**\n- We use trunk-based development.\n- Every change goes through a pull request (PR).\n- Each PR needs 2 approvals.\n- Our GitHub org is `bts-synthetic`.\n\n**Post-mortem rules**\n- Post-mortems are blameless.\n- Hold one within 48 hours of any P0 or P1 incident.\n\n**Caveats**\n- Memory has no standalone policy for either topic. These rules come only from a summary of the onboarding handbook, which is dated 2026-01 and has no named owner.\n- The handbook's prod-access section is outdated. The May 2026 policy replaced it. I have no sign that the git and post-mortem parts changed, but I haven't confirmed they are still current.\n- Memory doesn't cover these points, so I can't answer them:\n  - Branch naming.\n  - Merge strategy, such as squash or rebase.\n  - Who owns post-mortems.\n  - The post-mortem template.\n  - Where post-mortems are stored.\n  - Whether a post-mortem is needed for P2 incidents.\n\nIf you have a current engineering-practices document with a named owner, point me to it and I'll record it as a proper policy.",
+      "wall_s": 8.9,
+      "host_tool_s": 0.31,
+      "tool_calls": 6,
+      "ops": [
+        "brain_overview {}",
+        "brain_search {\"query\": \"git\"}",
+        "brain_search {\"query\": \"post-mortem\"}",
+        "brain_search {\"query\": \"postmortem\"}",
+        "brain_search {\"query\": \"branch\"}",
+        "brain_read {\"path\": \"/discoveries/onboarding-handbook-v4-2.md\"}"
+      ],
+      "stop": "end_turn",
+      "input_tokens": 10,
+      "output_tokens": 727,
+      "usd": 0.02,
+      "judge": {
+        "facts_hit": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "stale_cited": [],
+        "invented": [],
+        "correct": true,
+        "reason": "The answer covers trunk-based development, all changes via PR with two approvals, blameless post-mortems, and the 48-hour window for P0/P1 incidents. It says 'hold one' where the handbook says 'written', but the timeline and trigger match, so I count it as a paraphrase. The GitHub org detail is supported by the handbook. The caveats are appropriate, and no stale or invented claims appear."
+      },
+      "kw": [
+        4,
+        4
+      ],
+      "id": "q18_eng_norms",
+      "stale_trap": false
+    }
+  ]
+}

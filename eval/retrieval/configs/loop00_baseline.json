@@ -1,0 +1,9 @@
+{
+  "name": "loop00_baseline",
+  "change": "Baseline: second-brain system prompt, read tools (overview, search, read), session-2 brain",
+  "why": "Reference point",
+  "system_prompt": "base",
+  "tools": ["brain_overview", "brain_search", "brain_read"],
+  "preload": "none",
+  "user_template": "No documents are mounted this session. Answer from your memory.\n1. Check your second brain first.\n2. Answer the question.\n\nQUESTION: {q}"
+}

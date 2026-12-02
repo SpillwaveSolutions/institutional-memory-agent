@@ -1,17 +1,17 @@
 {
   "validate": {
-    "bundle": "/Users/richardhightower/clients/spillwave/src/institutional-memory-second-brain/brains/default",
+    "bundle": "/tmp/ima/brains/default",
     "ok": true,
     "errors": [],
     "warnings": [
-      "write-events/1796252976-3a58cd.md: recommended field missing `description`",
-      "write-events/1796252976-bfa536.md: recommended field missing `description`",
-      "write-events/1796252977-3d091e.md: recommended field missing `description`",
-      "write-events/1796252977-b813fe.md: recommended field missing `description`"
+      "write-events/1796254801-9a1287.md: recommended field missing `description`",
+      "write-events/1796254801-a32d95.md: recommended field missing `description`",
+      "write-events/1796254802-073d86.md: recommended field missing `description`",
+      "write-events/1796254802-e85ded.md: recommended field missing `description`"
     ]
   },
   "doctor": {
-    "bundle": "/Users/richardhightower/clients/spillwave/src/institutional-memory-second-brain/brains/default",
+    "bundle": "/tmp/ima/brains/default",
     "node_count": 8,
     "edge_count": 6,
     "issues": [],
@@ -19,21 +19,23 @@
     "by_severity": {},
     "ok": true,
     "toolchain": {
-      "python": "3.14.7",
+      "python": "3.13.18",
       "rg": {
         "found": true,
-        "path": "/opt/homebrew/bin/rg",
+        "path": "/usr/bin/rg",
         "hints": [
-          "brew install ripgrep"
+          "sudo apt-get install -y ripgrep",
+          "sudo dnf install -y ripgrep",
+          "cargo install ripgrep"
         ]
       },
       "sqlite": {
-        "version": "3.53.4",
+        "version": "3.53.1",
         "fts5": true
       }
     },
     "index": {
-      "path": "/Users/richardhightower/clients/spillwave/src/institutional-memory-second-brain/brains/default/.pkc/index.sqlite",
+      "path": "/tmp/ima/brains/default/.pkc/index.sqlite",
       "present": true,
       "fts5": true,
       "enabled": true,

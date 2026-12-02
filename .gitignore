@@ -10,3 +10,5 @@ __pycache__/
 .brain_ids.json
 brains/
 .vendor/
+.environment_id_retrieval_brain
+eval/retrieval/brain_seed/.pkc/

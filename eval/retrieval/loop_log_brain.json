@@ -1,0 +1,26 @@
+[
+ {
+  "name": "loop00_baseline",
+  "change": "Baseline: second-brain prompt, read tools (overview, search, read)",
+  "why": "Reference point",
+  "kept": "baseline"
+ },
+ {
+  "name": "loop01_precision_rules",
+  "change": "Prompt: answer-from-memory precision rules",
+  "why": "Baseline precision 0.72: invented dates/owners from frontmatter",
+  "kept": "yes"
+ },
+ {
+  "name": "loop02_context_pack",
+  "change": "Tools: brain_context (all current concepts in one call)",
+  "why": "Cut host round trips (latency)",
+  "kept": "no"
+ },
+ {
+  "name": "loop03_read_many",
+  "change": "Tools: brain_read_many (batched reads)",
+  "why": "Keep loop 2's fewer round trips but let the agent choose what to read",
+  "kept": "yes"
+ }
+]

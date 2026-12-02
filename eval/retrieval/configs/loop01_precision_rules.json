@@ -1,0 +1,13 @@
+{
+  "name": "loop01_precision_rules",
+  "change": "System prompt: add 'answer from memory' precision rules (body facts only, no bookkeeping metadata, no gap-filling, complete lists)",
+  "why": "Baseline precision 0.72: 5 of 18 answers invented details, mostly last_verified dates and frontmatter owner fields read as facts, plus gap-filling advice",
+  "system_prompt": "eval/retrieval/prompts/loop01_precision_rules.txt",
+  "tools": [
+    "brain_overview",
+    "brain_search",
+    "brain_read"
+  ],
+  "preload": "none",
+  "user_template": "No documents are mounted this session. Answer from your memory.\n1. Check your second brain first.\n2. Answer the question.\n\nQUESTION: {q}"
+}

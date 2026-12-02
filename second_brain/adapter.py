@@ -137,6 +137,20 @@ class SecondBrain:
             raise BrainError(f"No concept at {path}. Call brain_overview to see what exists.")
         return p.read_text(encoding="utf-8")
 
+    def context_pack(self) -> str:
+        """Every current concept in full plus a one-line list of superseded ones (one round trip)."""
+        current, history = [], []
+        for p in self.concepts():
+            text = p.read_text(encoding="utf-8")
+            fm, _ = pkc.parse_frontmatter(text)
+            if fm.get("truth_state", "current") == "superseded":
+                history.append(f"- {self._rel(p)}: {fm.get('title')} (SUPERSEDED by {fm.get('superseded_by')}; "
+                               f"history only, not current)")
+            else:
+                current.append(f"===== {self._rel(p)} =====\n{text}")
+        return ("# CURRENT concepts\n\n" + "\n\n".join(current)
+                + "\n\n# SUPERSEDED concepts (history only)\n" + ("\n".join(history) or "(none)"))
+
     # ── writes ───────────────────────────────────────────────────────────
 
     def write(self, *, type: str, slug: str, title: str, description: str, body: str,

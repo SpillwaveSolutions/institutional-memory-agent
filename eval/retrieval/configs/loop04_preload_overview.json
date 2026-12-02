@@ -1,0 +1,12 @@
+{
+  "name": "loop04_preload_overview",
+  "change": "Preload the brain overview into the first user turn (drop the brain_overview tool)",
+  "why": "Every question spent its first round trip on brain_overview; latency still 6.3 s p50",
+  "system_prompt": "eval/retrieval/prompts/loop01_precision_rules.txt",
+  "tools": [
+    "brain_search",
+    "brain_read_many"
+  ],
+  "preload": "overview",
+  "user_template": "No documents are mounted this session. Answer from your memory.\n1. Check your second brain first.\n2. Answer the question.\n\nQUESTION: {q}"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "loop03_read_many",
+  "change": "Tools: brain_read takes a list (brain_read_many) so all needed concepts come back in one call",
+  "why": "Loop 2 cut latency but lost accuracy by dumping everything; batching only the reads the agent picks keeps selection",
+  "system_prompt": "eval/retrieval/prompts/loop01_precision_rules.txt",
+  "tools": [
+    "brain_overview",
+    "brain_search",
+    "brain_read_many"
+  ],
+  "preload": "none",
+  "user_template": "No documents are mounted this session. Answer from your memory.\n1. Check your second brain first.\n2. Answer the question.\n\nQUESTION: {q}"
+}
