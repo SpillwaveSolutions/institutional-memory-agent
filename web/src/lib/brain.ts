@@ -33,7 +33,12 @@ function run<T>(args: string[], stdin?: unknown): Promise<T> {
   return new Promise((resolve, reject) => {
     const child = spawn(PYTHON, ["-m", "second_brain.cli", ...args, "--tenant", TENANT], {
       cwd: REPO,
-      env: { ...process.env, PYTHONPATH: REPO },
+      // Python runs in REPO, so resolve a relative PKC_HOME against this server's cwd first.
+      env: {
+        ...process.env,
+        PYTHONPATH: REPO,
+        ...(process.env.PKC_HOME ? { PKC_HOME: path.resolve(process.env.PKC_HOME) } : {}),
+      },
     });
     let out = "";
     let err = "";
