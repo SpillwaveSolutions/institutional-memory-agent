@@ -22,9 +22,11 @@ pub const AGENT_ID: &str = "ANTHROPIC_AGENT_ID";
 pub const ENVIRONMENT_ID: &str = "ANTHROPIC_ENVIRONMENT_ID";
 pub const MEMORY_STORE_ID: &str = "ANTHROPIC_MEMORY_STORE_ID";
 pub const MOCK: &str = "RECALL_MOCK";
+/// `second_brain` swaps the memory store for a local brain; the server reads `.brain_ids.json`.
+pub const MEMORY_BACKEND: &str = "MEMORY_BACKEND";
 
 /// Every setting the Recall server reads.
-pub const KEYS: [&str; 5] = [API_KEY, AGENT_ID, ENVIRONMENT_ID, MEMORY_STORE_ID, MOCK];
+pub const KEYS: [&str; 6] = [API_KEY, AGENT_ID, ENVIRONMENT_ID, MEMORY_STORE_ID, MOCK, MEMORY_BACKEND];
 /// Required unless `RECALL_MOCK=1`.
 pub const REQUIRED: [&str; 4] = [API_KEY, AGENT_ID, ENVIRONMENT_ID, MEMORY_STORE_ID];
 
@@ -64,6 +66,9 @@ impl Settings {
     pub fn missing(&self) -> Vec<&'static str> {
         if self.mock() {
             return Vec::new();
+        }
+        if self.get(MEMORY_BACKEND) == Some("second_brain") {
+            return [API_KEY].into_iter().filter(|k| self.get(k).is_none()).collect();
         }
         REQUIRED.iter().copied().filter(|k| self.get(k).is_none()).collect()
     }
@@ -277,6 +282,15 @@ mod tests {
         let s = resolve(&Sources { env: &env, config_file: None, repo_dirs: vec![] });
         assert!(s.missing().is_empty());
         assert!(s.mock());
+    }
+
+    #[test]
+    fn second_brain_needs_only_the_key() {
+        let mut s = Settings::default();
+        s.values.insert(MEMORY_BACKEND.into(), Setting { value: "second_brain".into(), source: "test".into() });
+        assert_eq!(s.missing(), vec![API_KEY]);
+        s.values.insert(API_KEY.into(), Setting { value: "k".into(), source: "test".into() });
+        assert!(s.missing().is_empty());
     }
 
     #[test]
