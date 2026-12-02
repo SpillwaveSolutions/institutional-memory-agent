@@ -53,7 +53,7 @@ python stretch_memory_curator.py         # optional, then: python memory_diff.py
 ```
 
 Re-running `create_agent.py` starts over with a new, empty memory store.
-Models can be overridden in `.env`: `AGENT_MODEL`, `CURATOR_MODEL`, `JUDGE_MODEL`.
+Models (latest generation): agent `claude-sonnet-5-5`, curator `claude-haiku-5-5`, judge `claude-opus-5-5`. Override in `.env` with `AGENT_MODEL`, `CURATOR_MODEL`, `JUDGE_MODEL`.
 
 ## Two-minute demo
 

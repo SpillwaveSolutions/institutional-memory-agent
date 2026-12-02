@@ -24,7 +24,7 @@ from anthropic import Anthropic
 from pydantic import BaseModel
 
 
-JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "claude-sonnet-5-5")
+JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "claude-opus-5-5")
 OUT = Path("outputs")
 RUBRIC = json.loads(Path("eval/rubric.json").read_text())
 
