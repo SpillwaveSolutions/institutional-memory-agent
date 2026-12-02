@@ -92,7 +92,7 @@ One-shot alternative for steps 3-6: `bash scripts/run_core.sh`.
 | Where to request | `#sre-access-requests` ticket, tagging the manager and the SRE on rota | IAM platform, via the link in the completion email |
 | Tenure | 2 weeks | 3 working days (from day 4) |
 | Access shape | Standing access, provisioned within about 4h | Just-in-time, in 4-hour windows, re-requested as needed |
-| Urgent path | On-call SRE grants 24h temp access for a P1, with pairing within 5 working days | Unchanged for P0/P1 escalations through on-call |
+| Urgent path | On-call SRE grants 24h temp access for a P1, with pairing within 5 working days | Not restated. The doc only says on-call still manages P0/P1 escalations, and it supersedes the January policy. An answer that omits the 24h grant is not wrong |
 | Manager | Tagged on the ticket | Notified per request, and signs off only on the initial certification |
 | Owners | Maya Singh (Security) | Maya Singh (Security) and Carlos Mendes (SRE) |
 | Migration | none | Old access lapses after 2026-06-30 without certification |

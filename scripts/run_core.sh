@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Core build, steps 3-6 of docs/plans/plan_2026-12-02_core-build.md.
 # Run from the repo root inside the venv:  bash scripts/run_core.sh
-# Set FRESH=1 to create a new agent + empty memory store first (default when no .agent_id exists).
+# Creates a new agent + empty memory store when no .agent_id exists or FRESH=1.
+# Session 1 refuses to run against a non-empty store unless FRESH=1, so a rerun can't spoil the baseline.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 python check_setup.py
 
 if [[ "${FRESH:-}" == "1" || ! -f .agent_id ]]; then
+  export FRESH=1
   echo -e "\n=== Step 3: create agent, environment, memory store ==="
   python create_agent.py
 fi

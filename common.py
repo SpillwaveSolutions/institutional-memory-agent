@@ -13,6 +13,7 @@ Shared plumbing for every session script.
 from __future__ import annotations
 
 import json
+import os
 import time
 from pathlib import Path
 
@@ -95,7 +96,19 @@ def run_session(
     print(f"\nSession {session.id} started ({title})")
     print(f"Trace: https://platform.claude.com/workspaces/default/sessions/{session.id}\n")
 
-    parts: list[str] = []
+    if label == "session1" and os.environ.get("FRESH") != "1":
+        existing = snapshot_memory(client, ids["memory_store_id"])
+        if existing:
+            raise SystemExit(
+                f"The memory store already holds {len(existing)} memories, so session 1 would not be a clean "
+                "baseline. Run with FRESH=1 (scripts/run_core.sh creates a new agent and empty store), "
+                "or set FRESH=1 to run session 1 anyway."
+            )
+
+    transcript: list[str] = []      # every text block, including commentary between tool calls
+    final_parts: list[str] = []     # text sent after the last tool call = the answer
+    errors: list[str] = []
+    stop_reason = "unknown"
     memory_ops: list[str] = []
     started = time.monotonic()
     first_token_at: float | None = None
@@ -112,9 +125,12 @@ def run_session(
                     if getattr(block, "type", None) == "text":
                         if first_token_at is None:
                             first_token_at = time.monotonic()
-                        parts.append(block.text)
+                        transcript.append(block.text)
+                        final_parts.append(block.text)
                         print(block.text, end="", flush=True)
             elif event.type == "agent.tool_use":
+                final_parts = []  # anything said before a tool call is commentary, not the answer
+                transcript.append("\n")
                 name = getattr(event, "name", "?")
                 inp = getattr(event, "input", {}) or {}
                 target = str(inp.get("path") or inp.get("file_path") or inp.get("command") or "")
@@ -123,22 +139,30 @@ def run_session(
                     print(f"\n  [memory: {name}  {target[:120]}]", flush=True)
                 else:
                     print(f"\n  [{name}]", flush=True)
+            elif event.type == "session.error":
+                err = getattr(event, "error", None)
+                msg = f"{getattr(err, 'type', 'error')}: {getattr(err, 'message', '') or err}"
+                errors.append(msg)
+                print(f"\n  [session.error] {msg}", flush=True)
             elif event.type == "session.status_idle":
-                if getattr(event.stop_reason, "type", None) == "requires_action":
+                stop_reason = getattr(event.stop_reason, "type", "unknown")
+                if stop_reason == "requires_action":
                     continue
-                print("\n\n[agent finished]")
+                print(f"\n\n[agent idle: {stop_reason}]")
                 break
             elif event.type == "session.status_terminated":
+                stop_reason = "terminated"
                 print("\n\n[session terminated]")
                 break
 
     wall = time.monotonic() - started
-    answer = "".join(parts)
+    answer = "".join(final_parts).strip()
     OUTPUT_DIR.mkdir(exist_ok=True)
 
     (OUTPUT_DIR / f"{label}.txt").write_text(
         f"=== {title.upper()} ===\nQuestion: {question}\n\n--- ANSWER ---\n{answer}\n"
     )
+    (OUTPUT_DIR / f"{label}_transcript.txt").write_text("".join(transcript))
 
     snap = snapshot_memory(client, ids["memory_store_id"])
     (OUTPUT_DIR / f"memory_after_{label}.json").write_text(json.dumps(snap, indent=2))
@@ -159,6 +183,8 @@ def run_session(
             if getattr(usage, "list_cost", None)
             else None
         ),
+        "stop_reason": stop_reason,
+        "errors": errors,
         "memory_ops": memory_ops,
         "memory_files": list(snap.keys()),
     }
@@ -166,4 +192,9 @@ def run_session(
 
     print(f"\nSaved outputs/{label}.txt, memory_after_{label}.json, metrics_{label}.json")
     print(f"Wall {metrics['wall_seconds']}s, tokens in/out {metrics['input_tokens']}/{metrics['output_tokens']}, cost {metrics['list_cost']}")
+    if stop_reason != "end_turn" or not answer:
+        raise SystemExit(
+            f"{label} did not finish cleanly (stop_reason={stop_reason}, errors={errors or 'none'}, "
+            f"answer {'empty' if not answer else 'present'}). Outputs saved for debugging; not continuing."
+        )
     return answer
