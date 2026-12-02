@@ -1,0 +1,12 @@
+sequenceDiagram
+  participant S as run_session_2.py
+  participant A as Managed Agent
+  participant M as Memory store
+  participant D as Round 2 docs
+  S->>A: new session, same agent, same store
+  A->>M: read policies/prod-access.md (Jan 2026)
+  A->>D: read policy-update-2026-05-15.md
+  A->>A: detect contradiction, newer dated owned doc wins
+  A->>M: update in place + "Previously:" line
+  A->>M: log unconfirmed 24h exception in open-questions.md
+  A-->>S: "My earlier answer is out of date..." (end_turn)

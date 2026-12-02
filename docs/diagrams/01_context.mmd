@@ -1,0 +1,16 @@
+flowchart TB
+  user([New hire / operator])
+  team([Hackathon team])
+  cli[Session scripts<br/>run_session_1..4.py]
+  cma[Claude Managed Agents<br/>agent loop + cloud sandbox]
+  files[(Files API<br/>round docs)]
+  mem[(Memory store<br/>institutional-memory)]
+  judge[LLM judge<br/>Messages API, Opus 5.5]
+  user -->|asks the same question| cli
+  team -->|runs, inspects, demos| cli
+  cli -->|upload docs| files
+  cli -->|create session, stream events| cma
+  cma -->|mounts read-only| files
+  cma -->|reads and writes| mem
+  cli -->|snapshot| mem
+  cli -->|answers + snapshots| judge

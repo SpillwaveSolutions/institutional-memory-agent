@@ -1,0 +1,30 @@
+{
+  "source": "04_session2_reconcile.mmd",
+  "theme": "claude-clay",
+  "density": "article",
+  "hash": "e9a2b2ccf07b3f15386c3841d24215d12fed34c71f50668f1a0337b50bf675a6",
+  "kind_of_diagram": "sequence",
+  "language": "mermaid",
+  "nodes": [
+    "Jan 2026",
+    "S",
+    "A",
+    "M",
+    "D"
+  ],
+  "edges": 6,
+  "png": "04_session2_reconcile_imagen.png",
+  "prompt": "04_session2_reconcile_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "4:3",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

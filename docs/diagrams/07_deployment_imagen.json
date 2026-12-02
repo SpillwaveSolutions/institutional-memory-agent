@@ -1,0 +1,33 @@
+{
+  "source": "07_deployment.mmd",
+  "theme": "claude-clay",
+  "density": "article",
+  "hash": "23a1aa0c6646d264f0ffca5867506c32acede7427b7899f426ba2d45005dfb4a",
+  "kind_of_diagram": "flowchart",
+  "language": "mermaid",
+  "nodes": [
+    "Developer laptop<br/>Python venv, .env key",
+    "Anthropic API",
+    "Anthropic hosted",
+    "Agent loop<br/>Sonnet 5.5",
+    "Cloud sandbox<br/>limited network, no hosts",
+    "Memory store",
+    "Files",
+    "GitHub repo<br/>outputs/ committed"
+  ],
+  "edges": 6,
+  "png": "07_deployment_imagen.png",
+  "prompt": "07_deployment_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "4:3",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

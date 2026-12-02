@@ -1,0 +1,32 @@
+{
+  "source": "01_context.mmd",
+  "theme": "claude-clay",
+  "density": "article",
+  "hash": "657fd93aa5529e01becce117a360815766b5ca6dba7c82541c5b685b1e762769",
+  "kind_of_diagram": "flowchart",
+  "language": "mermaid",
+  "nodes": [
+    "New hire / operator",
+    "Hackathon team",
+    "Session scripts<br/>run_session_1..4.py",
+    "Claude Managed Agents<br/>agent loop + cloud sandbox",
+    "Files API<br/>round docs",
+    "Memory store<br/>institutional-memory",
+    "LLM judge<br/>Messages API, Opus 5.5"
+  ],
+  "edges": 8,
+  "png": "01_context_imagen.png",
+  "prompt": "01_context_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "4:3",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

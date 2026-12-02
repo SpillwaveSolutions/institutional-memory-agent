@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph repo [institutional-memory-agent repo]
+    env[env_setup.py<br/>load .env]
+    setup[check_setup.py]
+    create[create_agent.py<br/>agent, env, store]
+    common[common.py<br/>upload, run_session, snapshot, metrics]
+    s12[run_session_1.py<br/>run_session_2.py]
+    s34[run_session_3_adversarial.py<br/>run_session_4_recall.py]
+    curator[stretch_memory_curator.py<br/>Haiku 5.5]
+    tools[inspect_memory.py<br/>memory_diff.py]
+    judge[judge.py + eval/rubric.json]
+    out[(outputs/)]
+  end
+  env --> setup
+  env --> create
+  env --> common
+  s12 --> common
+  s34 --> common
+  curator --> common
+  common --> out
+  tools --> out
+  judge --> out

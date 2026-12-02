@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "nodes": [
+    "/mnt/memory/institutional-memory/",
+    "policies/prod-access.md<br/>Source, Effective date, Owner, Previously",
+    "people/directory.md<br/>roles after May 2026 re-org",
+    "faq/new-hire-prod-access.md<br/>best current answer",
+    "open-questions.md<br/>UNVERIFIED and unknown items"
+  ],
+  "edges": 4,
+  "misses": [],
+  "note": "Mechanical checks only. A vision pass must confirm every source label is readable text and that no source syntax is visible."
+}

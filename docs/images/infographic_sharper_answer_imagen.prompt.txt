@@ -1,0 +1,5 @@
+A clean flat infographic, 16:9, titled exactly "Same question, two sessions, sharper answer". Two side-by-side panels with a right-pointing arrow between them.
+Left panel header: "Session 1". Sub-header: "Jan 2026 docs, empty memory". Four bullets, exactly: "2 weeks tenure" / "30-min SRE pairing" / "Slack #sre-access-requests ticket" / "Ask for 24h urgent exception".
+Right panel header: "Session 2". Sub-header: "May 2026 docs + memory". A highlighted quote box at top: "My earlier answer is out of date". Then bullets, exactly: "3 working days tenure" / "Prod Access Foundations course (90 min)" / "Request in IAM platform" / "Just-in-time 4-hour windows" / "Flags: 24h exception unconfirmed".
+Bottom strip across the full width: "About $0.07 and about 30 s per session".
+Spell every word exactly as given. Large legible sans-serif text. Left panel in muted lavender tones, right panel accented in terracotta and sage. Palette: cream background #F2EFE6, surface #F7F4EA, terracotta #C15F3C, warm yellow #F0D584, lavender #E2D8F0, sage green #B6C9A8, dark ink #221E18. Clean minimalist flat editorial style, soft rounded shapes. No logos, no brand names, no watermark.

@@ -1,0 +1,32 @@
+FRAMING
+This is a article diagram for a technical presentation about Institutional Memory Agent: fact lifecycle. Render an illustration of the concept below.
+
+STYLE
+Clean minimalist technical illustration on cream paper. Soft rounded boxes, ink arrows, no decoration. Boxes, arrows, and labels. Labels at least 24 pixels at article scale. Arrows 2 to 3 px. Horizontal text. Landscape layout unless the structure is a tall flowchart. Article density. Clear labels. Limited node count. Key path visually dominant. Still simplified for editorial layout. The image must look like a professionally designed technical illustration, not a diagramming-tool screenshot.
+
+PALETTE
+Background #F2EFE6. Surface #F7F4EA. Primary #C15F3C with text #FFFFFF. Accent #F0D584. Secondary accent #E2D8F0. Success #B6C9A8. Ink arrows #221E18. Muted #8A8376. Text contrast at least 4.5:1.
+
+NEGATIVE LIST
+mermaid or plantuml source syntax ASCII art tiny labels watermarks or logos node IDs as visible labels Preserve transition direction and terminal states. Do not invent states. No mermaid syntax such as graph LR, -->, subgraph. No plantuml syntax such as @startuml. No ASCII art. No watermarks or logos. No em dash characters in labels. Do not expose source notation.
+
+DIAGRAM TYPE
+state
+
+LAYOUT HINTS
+Use the following source only as guidance for structure. Convert the visual boxes, arrows, and labels.
+```
+stateDiagram-v2
+  [*] --> Learned: doc read in a session
+  Learned --> Current: has source, date, owner
+  Current --> Superseded: newer dated, owned doc
+  Superseded --> Current: new version written in place
+  Learned --> Unverified: no date, no owner, no reason
+  Unverified --> Current: user confirms source
+  Unverified --> Discarded: user rejects source
+  Current --> Pruned: curator merges duplicate
+  Discarded --> [*]
+  Pruned --> [*]
+```
+
+Convert the visual boxes, arrows, and labels. The image must show a finished diagram, not Mermaid or PlantUML code.
