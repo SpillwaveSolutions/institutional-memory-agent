@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@source "../../node_modules/streamdown/dist/*.js";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Recall palette: near-black ground, one warm accent. Dark-first by design. */
+:root {
+  --radius: 0.75rem;
+  --background: #0e0f12;
+  --foreground: #e8e9ec;
+  --card: #14161b;
+  --card-foreground: #e8e9ec;
+  --popover: #14161b;
+  --popover-foreground: #e8e9ec;
+  --primary: #f08a4b;
+  --primary-foreground: #0e0f12;
+  --secondary: #1a1d23;
+  --secondary-foreground: #e8e9ec;
+  --muted: #1a1d23;
+  --muted-foreground: #9aa0aa;
+  --accent: #1f2228;
+  --accent-foreground: #e8e9ec;
+  --destructive: #f0646c;
+  --border: #22252c;
+  --input: #2a2e36;
+  --ring: #f08a4b;
+  --sidebar: #0e0f12;
+  --panel: #111317;
+  --warm: #ffb27f;
+  --warm-bg: #2a1c12;
+  --warm-border: #5a3a22;
+  --add-bg: #12261c;
+  --add-fg: #8fdcb0;
+  --del-bg: #2a1416;
+  --del-fg: #f0a3a8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-panel: var(--panel);
+  --color-warm: var(--warm);
+  --color-warm-bg: var(--warm-bg);
+  --color-warm-border: var(--warm-border);
+  --color-add-bg: var(--add-bg);
+  --color-add-fg: var(--add-fg);
+  --color-del-bg: var(--del-bg);
+  --color-del-fg: var(--del-fg);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes mem-flash {
+  0% { background-color: rgb(240 138 75 / 0.35); }
+  100% { background-color: transparent; }
+}
+.mem-flash {
+  animation: mem-flash 2.4s ease-out;
+}
