@@ -1,0 +1,30 @@
+{
+  "source": "05_memory_layout.mmd",
+  "theme": "claude-clay",
+  "density": "article",
+  "hash": "c3c6e590112e589398f6d12e17e8fa35f225fa0c34d4ff76318a285fdc794c7a",
+  "kind_of_diagram": "flowchart",
+  "language": "mermaid",
+  "nodes": [
+    "/mnt/memory/institutional-memory/",
+    "policies/prod-access.md<br/>Source, Effective date, Owner, Previously",
+    "people/directory.md<br/>roles after May 2026 re-org",
+    "faq/new-hire-prod-access.md<br/>best current answer",
+    "open-questions.md<br/>UNVERIFIED and unknown items"
+  ],
+  "edges": 4,
+  "png": "05_memory_layout_imagen.png",
+  "prompt": "05_memory_layout_imagen.prompt.txt",
+  "kind": "cover",
+  "aspect": "4:3",
+  "engine_hint": "auto",
+  "backend": "imagen",
+  "policy": "imagen-cli-vars",
+  "model": "gemini-3-pro-image",
+  "attempts": [
+    {
+      "backend": "imagen",
+      "exit_code": 0
+    }
+  ]
+}

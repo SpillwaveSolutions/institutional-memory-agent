@@ -1,0 +1,6 @@
+A clean flat infographic, 16:9, titled exactly "How the agent reconciles memory". A left-to-right flow of numbered rounded step cards with arrows:
+"1 Read memory first" -> "2 Read new docs" -> "3 Compare dates and owners" -> then the flow splits into two branches:
+upper branch card "4a Newer dated, owned doc" with caption "Update in place + 'Previously:' line" (sage green);
+lower branch card "4b No date, owner, or reason" with caption "Log UNVERIFIED in open-questions.md and ask" (warm yellow);
+both branches join into the final card "5 Answer, leading with what changed" (terracotta).
+Spell every word exactly as given. Large legible sans-serif text, simple icons only. Palette: cream background #F2EFE6, surface #F7F4EA, terracotta #C15F3C, warm yellow #F0D584, lavender #E2D8F0, sage green #B6C9A8, dark ink #221E18. Clean minimalist flat editorial style, soft rounded shapes. No logos, no brand names, no watermark.

@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "nodes": [
+    "memory read_write + file mounts",
+    "question",
+    "empty",
+    "end_turn",
+    "S",
+    "F",
+    "A",
+    "M"
+  ],
+  "edges": 7,
+  "misses": [],
+  "note": "Mechanical checks only. A vision pass must confirm every source label is readable text and that no source syntax is visible."
+}

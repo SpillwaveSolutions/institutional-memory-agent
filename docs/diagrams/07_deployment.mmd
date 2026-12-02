@@ -1,0 +1,16 @@
+flowchart LR
+  laptop[Developer laptop<br/>Python venv, .env key]
+  api[Anthropic API]
+  subgraph anthropic [Anthropic hosted]
+    loop[Agent loop<br/>Sonnet 5.5]
+    box[Cloud sandbox<br/>limited network, no hosts]
+    store[(Memory store)]
+    files[(Files)]
+  end
+  gh[GitHub repo<br/>outputs/ committed]
+  laptop -->|HTTPS| api
+  api --> loop
+  loop --> box
+  box --> store
+  box --> files
+  laptop -->|git push| gh
