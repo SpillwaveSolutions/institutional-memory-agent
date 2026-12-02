@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant S as run_session_1.py
+  participant F as Files API
+  participant A as Managed Agent
+  participant M as Memory store
+  S->>F: upload round1 docs
+  S->>A: sessions.create (memory read_write + file mounts)
+  S->>A: user.message (question)
+  A->>M: ls /mnt/memory (empty)
+  A->>A: read /workspace/docs/round1
+  A->>M: write policies, people, faq, open-questions
+  A-->>S: answer + session.status_idle (end_turn)
+  S->>M: snapshot memory_after_session1.json

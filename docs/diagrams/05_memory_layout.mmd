@@ -1,0 +1,12 @@
+flowchart LR
+  root[/mnt/memory/institutional-memory/]
+  pol[policies/prod-access.md<br/>Source, Effective date, Owner, Previously]
+  ppl[people/directory.md<br/>roles after May 2026 re-org]
+  faq[faq/new-hire-prod-access.md<br/>best current answer]
+  oq[open-questions.md<br/>UNVERIFIED and unknown items]
+  root --> pol
+  root --> ppl
+  root --> faq
+  root --> oq
+  faq -.based on.-> pol
+  oq -.questions about.-> pol

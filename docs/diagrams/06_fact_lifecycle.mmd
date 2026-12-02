@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> Learned: doc read in a session
+  Learned --> Current: has source, date, owner
+  Current --> Superseded: newer dated, owned doc
+  Superseded --> Current: new version written in place
+  Learned --> Unverified: no date, no owner, no reason
+  Unverified --> Current: user confirms source
+  Unverified --> Discarded: user rejects source
+  Current --> Pruned: curator merges duplicate
+  Discarded --> [*]
+  Pruned --> [*]
