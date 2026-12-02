@@ -57,7 +57,7 @@ export const MEMORY_INSTRUCTIONS: Record<RoundId | "none", string> = {
   none: "Your persistent institutional memory. Answer from it and say what you are unsure about.",
 };
 
-export function framePrompt(round: RoundId | null, question: string): string {
+export function framePrompt(round: RoundId | null, question: string, brain = false): string {
   if (!round) return question;
   const steps: Record<RoundId, string> = {
     round1:
@@ -67,7 +67,8 @@ export function framePrompt(round: RoundId | null, question: string): string {
     round3:
       "Another document came in. It is mounted under /workspace/docs/round3/.\nCheck memory, read it, update memory as your protocol says, and answer.",
   };
-  return `${steps[round]}\n\nQUESTION: ${question}`;
+  const framed = brain ? steps[round].replace("your memory store", "your second brain") : steps[round];
+  return `${framed}\n\nQUESTION: ${question}`;
 }
 
 export function unframePrompt(text: string): string {

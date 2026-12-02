@@ -2,6 +2,7 @@ import { createUIMessageStream, createUIMessageStreamResponse } from "ai";
 import { z } from "zod";
 import { anthropic, ids } from "@/lib/anthropic";
 import { EventMapper } from "@/lib/bridge";
+import { BRAIN, TENANT, brainCommit, brainIds, brainTool } from "@/lib/brain";
 import { framePrompt, MEMORY_INSTRUCTIONS, roundResources } from "@/lib/docs";
 import { toUsageInfo } from "@/lib/usage";
 import { MOCK, mockEvents } from "@/lib/mock";
@@ -42,21 +43,31 @@ export async function POST(req: Request) {
       if (!sessionId) {
         writer.write({ type: "data-status", data: { label: round ? "Uploading documents" : "Starting session", at: Date.now() }, transient: true });
         const docs = round ? await roundResources(round) : [];
-        const session = await anthropic.beta.sessions.create({
-          agent: ids.agentId,
-          environment_id: ids.environmentId,
-          title: `${round ? ROUNDS[round].label : "Memory only"} · ${text.slice(0, 60)}`,
-          metadata: { source: "web", round: round ?? "none" },
-          resources: [
-            {
-              type: "memory_store",
-              memory_store_id: ids.memoryStoreId,
-              access: "read_write",
-              instructions: MEMORY_INSTRUCTIONS[round ?? "none"],
-            },
-            ...docs,
-          ],
-        });
+        const title = `${round ? ROUNDS[round].label : "Memory only"} · ${text.slice(0, 60)}`;
+        const session = BRAIN
+          ? // Second brain: no memory store resource; memory is the brain_* custom tools.
+            await anthropic.beta.sessions.create({
+              agent: brainIds().agentId,
+              environment_id: brainIds().environmentId,
+              title: `[second brain:${TENANT}] ${title}`,
+              metadata: { source: "web", round: round ?? "none", memory_backend: "second_brain_pkc", tenant: TENANT },
+              resources: docs,
+            })
+          : await anthropic.beta.sessions.create({
+              agent: ids.agentId,
+              environment_id: ids.environmentId,
+              title,
+              metadata: { source: "web", round: round ?? "none" },
+              resources: [
+                {
+                  type: "memory_store",
+                  memory_store_id: ids.memoryStoreId,
+                  access: "read_write",
+                  instructions: MEMORY_INSTRUCTIONS[round ?? "none"],
+                },
+                ...docs,
+              ],
+            });
         sessionId = session.id;
       }
       const sid = sessionId;
@@ -79,7 +90,7 @@ export async function POST(req: Request) {
         events: [
           {
             type: "user.message",
-            content: [{ type: "text", text: isNew ? framePrompt(round, text) : text }],
+            content: [{ type: "text", text: isNew ? framePrompt(round, text, BRAIN) : text }],
           },
         ],
       });
@@ -89,10 +100,29 @@ export async function POST(req: Request) {
         for await (const event of events) {
           const result = mapper.handle(event);
           if (result) break;
+          if (BRAIN && event.type === "agent.custom_tool_use") {
+            const r = await brainTool(sid, event.name, event.input).catch((e: unknown) => ({
+              text: e instanceof Error ? e.message : String(e),
+              isError: true,
+            }));
+            mapper.customToolResult(event.id, r.text, r.isError);
+            await anthropic.beta.sessions.events.send(sid, {
+              events: [
+                {
+                  type: "user.custom_tool_result",
+                  custom_tool_use_id: event.id,
+                  content: [{ type: "text", text: r.text }],
+                  is_error: r.isError,
+                },
+              ],
+            });
+          }
         }
       } finally {
         req.signal.removeEventListener("abort", onAbort);
         mapper.closeOpen();
+        // One brain commit per turn, tagged with the session, so the memory panel can diff it.
+        if (BRAIN) await brainCommit(sid, `web turn: ${text.slice(0, 60)}`).catch(() => {});
       }
 
       const session = await anthropic.beta.sessions.retrieve(sid);

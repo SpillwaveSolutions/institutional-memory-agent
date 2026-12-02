@@ -12,7 +12,73 @@ import { cn } from "@/lib/utils";
 
 type MemoryFile = { id: string; path: string; content: string; updatedAt: string; versions: number };
 type MemoryChange = { memoryId: string; path: string; operation: "created" | "modified" | "deleted"; before: string | null; after: string | null; at: string };
-type Data = { files: MemoryFile[]; changes: MemoryChange[]; versionCount: number };
+type GraphNode = { path: string; type: string | null; title: string | null; truthState: string; status: string | null; effectiveDate: string | null; owner: string | null };
+type GraphEdge = { from: string; to: string; rel: string };
+type Data = {
+  files: MemoryFile[];
+  changes: MemoryChange[];
+  versionCount: number;
+  // Present only on the second-brain backend (MEMORY_BACKEND=second_brain).
+  graph?: { nodes: GraphNode[]; edges: GraphEdge[] };
+  backend?: string;
+  tenant?: string;
+};
+
+const TYPE_ORDER = ["DecisionRecord", "Playbook", "Reference", "Discovery", "Question"];
+const TYPE_LABEL: Record<string, string> = {
+  DecisionRecord: "Policies",
+  Playbook: "Playbooks",
+  Reference: "People and roles",
+  Discovery: "Source summaries",
+  Question: "Open questions",
+};
+
+/** The second brain as a typed graph: concepts by type, superseded ones struck through, edges listed. */
+function BrainGraph({ graph, hot, onSelect }: { graph: NonNullable<Data["graph"]>; hot: Set<string>; onSelect: (p: string) => void }) {
+  const byPath = new Map(graph.nodes.map((n) => [n.path, n]));
+  const groups = TYPE_ORDER.map((t) => ({ t, nodes: graph.nodes.filter((n) => n.type === t) })).filter((g) => g.nodes.length);
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-muted-foreground text-xs">
+        {graph.nodes.length} concepts, {graph.edges.length} typed edges. Superseded concepts stay as history.
+      </p>
+      {groups.map((g) => (
+        <section key={g.t} className="flex flex-col gap-2">
+          <h3 className="font-semibold text-[11px] text-muted-foreground uppercase tracking-wider">{TYPE_LABEL[g.t] ?? g.t}</h3>
+          {g.nodes.map((n) => {
+            const out = graph.edges.filter((e) => e.from === n.path);
+            const superseded = n.truthState === "superseded";
+            return (
+              <button
+                type="button"
+                key={n.path}
+                onClick={() => onSelect(n.path)}
+                className={cn("rounded-xl border bg-card px-3 py-2 text-left text-xs transition-colors hover:border-warm", hot.has(n.path) && "mem-flash", superseded && "opacity-60")}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className={cn("font-medium text-foreground/90", superseded && "line-through")}>{n.title ?? n.path}</span>
+                  <span className={cn("shrink-0 rounded-full px-2 py-0.5 font-semibold text-[10px] uppercase tracking-wider", superseded ? "bg-del-bg text-del-fg" : n.status === "open" ? "bg-warm-bg text-warm" : "bg-add-bg text-add-fg")}>
+                    {superseded ? "superseded" : n.status === "open" ? "open" : "current"}
+                  </span>
+                </div>
+                {(n.effectiveDate || n.owner) && (
+                  <div className="mt-0.5 text-muted-foreground">
+                    {[n.effectiveDate && `effective ${n.effectiveDate}`, n.owner].filter(Boolean).join(" · ")}
+                  </div>
+                )}
+                {out.map((e) => (
+                  <div key={`${e.rel}-${e.to}`} className="mt-1 font-mono text-[11px] text-muted-foreground">
+                    <span className={cn(e.rel === "supersedes" ? "text-warm" : "")}>{e.rel}</span> → {byPath.get(e.to)?.title ?? e.to}
+                  </div>
+                ))}
+              </button>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+  );
+}
 
 export function storePath(p: string) {
   return p.replace(/^\/mnt\/memory\/[^/]+/, "") || "/";
@@ -166,7 +232,7 @@ export function MemoryPanel({
     <aside aria-label="Memory store" className="flex h-full min-h-0 flex-col gap-4 border-l bg-panel p-5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 font-semibold text-sm">
-          <BrainIcon className="size-4 text-warm" /> Memory
+          <BrainIcon className="size-4 text-warm" /> {data?.backend === "second_brain" ? `Second brain · ${data.tenant}` : "Memory"}
         </div>
         <div className="flex items-center gap-2">
           {running ? (
@@ -199,6 +265,7 @@ export function MemoryPanel({
         <TabsList className="w-full">
           <TabsTrigger value="changes">This session</TabsTrigger>
           <TabsTrigger value="files">All files</TabsTrigger>
+          {data?.graph ? <TabsTrigger value="graph">Graph</TabsTrigger> : null}
         </TabsList>
         <TabsContent value="changes" className="mt-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
           {!sessionId ? (
@@ -209,6 +276,15 @@ export function MemoryPanel({
             data?.changes.map((c) => <Diff key={c.memoryId} change={c} />)
           )}
         </TabsContent>
+        {data?.graph ? (
+          <TabsContent value="graph" className="mt-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
+            {data.graph.nodes.length === 0 ? (
+              <p className="text-muted-foreground text-sm">The second brain is empty.</p>
+            ) : (
+              <BrainGraph graph={data.graph} hot={hot} onSelect={(p) => { setSelected(p); setTab("files"); }} />
+            )}
+          </TabsContent>
+        ) : null}
         <TabsContent value="files" className="mt-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
           {data && data.files.length === 0 ? (
             <p className="text-muted-foreground text-sm">The memory store is empty.</p>
