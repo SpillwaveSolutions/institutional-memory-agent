@@ -1,0 +1,28 @@
+{
+  "name": "recall-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "tauri:mcp": "tauri dev --features mcp-bridge --config src-tauri/tauri.mcp.conf.json",
+    "build:server": "bun run scripts/build-server.ts",
+    "build": "tauri build --config src-tauri/tauri.bundle.conf.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src",
+    "test:rust": "cd src-tauri && cargo test --lib",
+    "test:e2e": "playwright test",
+    "test:mcp": "bun run scripts/mcp-smoke.ts",
+    "smoke:desktop": "bash bin/smoke-desktop.sh",
+    "verify": "bun run typecheck && bun run test && bun run test:rust && bun run test:e2e"
+  },
+  "devDependencies": {
+    "@hypothesi/tauri-mcp-server": "0.12.0",
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "@playwright/test": "^1.62.0",
+    "@tauri-apps/cli": "^2.9.6",
+    "@types/bun": "latest",
+    "typescript": "^5"
+  }
+}
