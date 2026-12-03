@@ -7,7 +7,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Recall · Institutional Memory Agent",
+  title: "Total Recall · Institutional Memory Agent",
   description: "An agent that gets sharper across sessions, with memory you can audit.",
 };
 
