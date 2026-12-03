@@ -152,7 +152,7 @@ export function RecallApp() {
               <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8" />
             </svg>
           </div>
-          <span className="font-bold tracking-tight">Recall</span>
+          <span className="font-bold tracking-tight">Total Recall</span>
           <span className="hidden text-muted-foreground text-sm sm:inline">Institutional memory agent</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">

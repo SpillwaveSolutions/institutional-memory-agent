@@ -1,4 +1,4 @@
-# Recall: web UI for the Institutional Memory Agent
+# Total Recall: web UI for the Institutional Memory Agent
 
 A Next.js app on Vercel that drives the same Managed Agent, environment and memory
 store as the Python scripts in the repo root. The AI SDK (`useChat` + UI message
